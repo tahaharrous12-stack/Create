@@ -1,0 +1,17 @@
+* text=auto
+*.kt text
+*.kts text
+*.toml text
+*.xml text
+*.yml text
+*.yaml text
+*.sh text eol=lf
+*.md text
+*.json text
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.keystore binary
+*.jks binary
+*.so binary

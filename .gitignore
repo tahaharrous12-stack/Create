@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Android / local
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# El wrapper se genera con `gradle wrapper`; el jar se commitea normalmente
+!gradle/wrapper/gradle-wrapper.jar
+
+# Sistema
+.DS_Store
+*.hprof
+*.log

@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  secrets:
+    name: Escaneo de secretos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify-secrets.sh
+        run: bash verify-secrets.sh
+
+  build:
+    name: Compilar y probar (JDK 17)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar Gradle 8.10.2 (con caché)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Validar grafo de módulos (feature → domain → core)
+        run: gradle checkModuleGraph --stacktrace
+
+      - name: Pruebas unitarias
+        run: gradle :core:common:test :core:model:test :data:db:test :app:testFullDebugUnitTest --stacktrace
+
+      - name: Ensamblar flavors full y play
+        run: gradle :app:assembleFullDebug :app:assemblePlayDebug --stacktrace
+
+      - name: Subir APKs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: |
+            app/build/outputs/apk/**/*.apk
+          if-no-files-found: ignore

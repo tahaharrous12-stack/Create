@@ -1,0 +1,74 @@
+# Create
+
+Estudio de IA para Android, open source (MIT), para crear **código, juegos, apps, imágenes y vídeo** desde el móvil. El usuario no maneja motores ni toolchains: pulsa **Abrir** o **Compilar**; la IA hace el resto.
+
+- **Stack**: Kotlin + Jetpack Compose, multi-módulo Gradle con build-logic, Room, DataStore, WorkManager, OkHttp + kotlinx.serialization, JGit, Android Keystore.
+- **Licencia**: MIT (`LICENSE`).
+
+## Arquitectura
+
+```
+:app (solo UI)  →  :feature:*  →  :domain  →  :core:*  ←  :data:*
+                                                    ↑
+:agent (red de IA, claves, herramientas)  ← solo :core:*
+:sandbox (shell, intérpretes, compilación) ← solo :core:*
+:game (WebView)                             ← solo :core:*
+```
+
+- **Dependencias unidireccionales**: feature → domain → core. La tarea `checkModuleGraph` falla la compilación si se viola. Ningún feature importa otro feature.
+- **Procesos aislados**: `:app` (UI), `:agent` (red/claves), `:sandbox` (ejecución), `:game` (WebView). Un fallo nativo solo mata su proceso; la UI detecta la muerte (DeathRecipient) y ofrece reanudar.
+- **Límites de módulo con `AppResult<T>`/`CreateError`** sellados (`core/common/result`). Prohibidos `!!` y `lateinit` fuera de `Application`.
+- **Escrituras atómicas** (tmp + rename) en `core/common/io/AtomicFiles.kt`. **Chats en JSONL append-only** (`JsonLines.kt`), tolerante a cortes de energía.
+- **Claves cifradas** AES-GCM con DEK envuelta por Keystore (bloque B): nunca en claro en disco ni en logs.
+- **Flavors**: `full` (GitHub/F-Droid, toolchains y plugins) y `play` (sin descarga de código ejecutable). Sin `MANAGE_EXTERNAL_STORAGE`: solo SAF.
+- **Páginas de 16 KB** del NDK: AGP ≥ 8.5.1 + compileSdk 35 alinean los `.so` a 16 KB por defecto (`useLegacyPackaging=false`).
+
+### Módulos (Bloque A)
+
+| Módulo | Contenido |
+|---|---|
+| `:core:common` | `AppResult`, `CreateError` (AUTH, RATE_LIMIT, QUOTA, CONTEXT, MODEL, SERVER, NETWORK, FILTER, BAD, CANCELLED), dispatchers Hilt, escrituras atómicas, JSONL, logger, reloj |
+| `:core:model` | Modelos de dominio puros (Chat, Message, Project, Provider, ModelInfo, Usage, Build, AppEntry, Job, Toolchain, Prompt) |
+| `:core:designsystem` | Tema claro/oscuro/dinámico, tipografía, formas |
+| `:data:db` | Room v1: proyectos, chats, uso (ledger), `executed_tool_calls` (deduplicación de tool calls) |
+| `:app` | Esqueleto ejecutable (la UI completa llega en el bloque C) |
+
+## Compilar
+
+Requisitos: **JDK 17**, **Android SDK 35**, Gradle 8.10.2.
+
+```bash
+# 1. Generar el wrapper (una sola vez; el jar binario no viaja en el repo)
+gradle wrapper --gradle-version 8.10.2
+
+# 2. Validar arquitectura y compilar
+./gradlew checkModuleGraph
+./gradlew :app:assembleFullDebug :app:assemblePlayDebug
+
+# 3. Tests
+./gradlew :core:common:test :core:model:test :data:db:test :app:testFullDebugUnitTest
+```
+
+La CI (`.github/workflows/ci.yml`) usa `gradle/actions/setup-gradle` y no requiere el jar del wrapper.
+
+## Seguridad
+
+```bash
+bash verify-secrets.sh   # escanea secretos (nvapi-, sk-, AKIA, ghp_, AIza, claves PEM...)
+```
+
+Ejecutar antes de cada commit/push. La CI lo hace en cada push.
+
+## Roadmap (entrega por bloques)
+
+| Bloque | Contenido | Estado |
+|---|---|---|
+| A | Repo, build-logic, :core:*, :data:db, tema, CI, verify-secrets | ✔ |
+| B | Proveedores, adaptadores, cifrado AES-GCM/Keystore, router con failover, circuit breaker, catálogo, preset NVIDIA | pendiente |
+| C | UI estilo Claude, chat con streaming, ajustes, uso y Salud | pendiente |
+| D | Proyectos, SAF, mirror privado, editor y diffs | pendiente |
+| E | Agente y herramientas (fs, shell, git, web), modo Code y Auto Code, checkpoints JGit, STOP | pendiente |
+| F | Motores y toolchains versionados (JDK, SDK/aapt2/d8, Gradle, Godot, Lua, QuickJS, Python), pkg_update con verificación y rollback, build_app | pendiente |
+| G | Auto Image y Auto Video (jobs WorkManager) | pendiente |
+| H | Sección Apps: estados, compilación con logs, historial, firma, instalación y exportación | pendiente |
+| I | Plugins, actualizaciones firmadas Ed25519, endurecimiento, accesibilidad, documentación | pendiente |
