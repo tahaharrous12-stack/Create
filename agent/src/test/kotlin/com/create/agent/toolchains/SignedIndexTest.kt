@@ -1,11 +1,8 @@
 package com.create.agent.toolchains
 
+import java.security.KeyPairGenerator
 import java.security.Signature
 import java.util.Base64
-import net.i2p.crypto.eddsa.EdDSAPrivateKey
-import net.i2p.crypto.eddsa.EdDSAEngine
-import net.i2p.crypto.eddsa.spec.EdDSANamedCurveTable
-import net.i2p.crypto.eddsa.spec.EdDSAPrivateKeySpec
 import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -13,10 +10,13 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+/**
+ * Usa Ed25519 nativo del JDK (17 en CI). En dispositivo API 33+ funciona igual;
+ * en 26–32 cae al proveedor i2p empaquetado (mismo algoritmo).
+ */
 class SignedIndexTest {
 
-    private val seed = ByteArray(32) { (it * 7 + 3).toByte() }
-    private val privateKey = EdDSAPrivateKey(EdDSAPrivateKeySpec(seed, EdDSANamedCurveTable.getByName("Ed25519")))
+    private val keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair()
 
     @After
     fun tearDown() {
@@ -24,13 +24,13 @@ class SignedIndexTest {
     }
 
     private fun sign(payload: ByteArray): String {
-        val engine = EdDSAEngine()
-        engine.initSign(privateKey)
+        val engine = Signature.getInstance("Ed25519")
+        engine.initSign(keyPair.private)
         engine.update(payload)
         return Base64.getEncoder().encodeToString(engine.sign())
     }
 
-    private fun indexJson(signature: String): String {
+    private fun canonicalJson(signature: String): String {
         val index = SignedIndex.Index(
             packages = listOf(
                 SignedIndex.PackageEntry(
@@ -44,53 +44,38 @@ class SignedIndexTest {
             ),
             signature = signature,
         )
-        val json = Json { ignoreUnknownKeys = true }
-        return json.encodeToString(SignedIndex.Index.serializer(), index)
+        return Json { ignoreUnknownKeys = true }.encodeToString(SignedIndex.Index.serializer(), index)
     }
 
     @Test
     fun `índice con firma válida se acepta`() {
-        val canonical = Json { ignoreUnknownKeys = true }
-            .encodeToString(SignedIndex.Index.serializer(), SignedIndex.Index(packages = listOf(
-                SignedIndex.PackageEntry(
-                    id = "python", name = "Python", version = "3.12.4",
-                    url = "https://www.python.org/ftp/python/3.12.4/pkg.zip",
-                    sha256 = "a".repeat(64), smoke = "python --version",
-                ),
-            ), signature = ""))
-        val signature = sign(canonical.toByteArray())
-        SignedIndex.trustedPublicKeyBase64 = Base64.getEncoder().encodeToString(privateKey.Abyte)
-
-        val parsed = SignedIndex.parse(indexJson(signature))
+        SignedIndex.trustedPublicKeyBase64 = Base64.getEncoder().encodeToString(keyPair.public.encoded)
+        val parsed = SignedIndex.parse(canonicalJson(sign(canonicalJson("").toByteArray())))
         assertTrue(parsed is AppResult.Success)
         assertEquals("python", (parsed as AppResult.Success).data.packages.single().id)
-        val specs = parsed.data.toSpecs()
-        assertEquals("3.12.4", specs.single().version)
+        assertEquals("3.12.4", parsed.data.toSpecs().single().version)
     }
 
     @Test
     fun `índice con firma inválida se rechaza completo`() {
-        SignedIndex.trustedPublicKeyBase64 = Base64.getEncoder().encodeToString(privateKey.Abyte)
-        val parsed = SignedIndex.parse(indexJson("AAAA"))
+        SignedIndex.trustedPublicKeyBase64 = Base64.getEncoder().encodeToString(keyPair.public.encoded)
+        val parsed = SignedIndex.parse(canonicalJson("AAAA"))
         assertTrue(parsed is AppResult.Failure)
         assertTrue((parsed as AppResult.Failure).error.messageText.contains("INVÁLIDA"))
     }
 
     @Test
     fun `sin clave de confianza el índice remoto no se acepta (kill switch)`() {
-        val canonical = Json { ignoreUnknownKeys = true }
-            .encodeToString(SignedIndex.Index.serializer(), SignedIndex.Index(signature = ""))
-        val signature = sign(canonical.toByteArray())
-        // Clave de confianza = placeholder (release sin clave configurada).
-        val parsed = SignedIndex.parse(indexJson(signature))
+        val parsed = SignedIndex.parse(canonicalJson(sign(canonicalJson("").toByteArray())))
         assertTrue(parsed is AppResult.Failure)
     }
 
     @Test
     fun `verificación helper firma y valida`() {
-        SignedIndex.trustedPublicKeyBase64 = Base64.getEncoder().encodeToString(privateKey.Abyte)
+        SignedIndex.trustedPublicKeyBase64 = Base64.getEncoder().encodeToString(keyPair.public.encoded)
         val payload = "hola-create".toByteArray()
-        assertTrue(SignedIndex.verify(payload, sign(payload)))
-        assertFalse(SignedIndex.verify(payload + 1, sign(payload)))
+        val signature = sign(payload)
+        assertTrue(SignedIndex.verify(payload, signature))
+        assertFalse(SignedIndex.verify(payload + 1, signature))
     }
 }

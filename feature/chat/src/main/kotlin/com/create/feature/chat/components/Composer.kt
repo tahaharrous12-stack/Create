@@ -70,8 +70,8 @@ fun Composer(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable {
-                                        text = body
-                                        onVoiceInput(body)
+                                        text = ""
+                                        onSend(body)
                                     }
                                     .padding(6.dp),
                             )

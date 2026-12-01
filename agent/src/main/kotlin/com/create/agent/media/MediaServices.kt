@@ -34,12 +34,12 @@ import kotlinx.serialization.Serializable
 class MediaPortResolvers @Inject constructor(
     private val client: okhttp3.OkHttpClient,
     private val catalog: ModelCatalogRepository,
-) : ImagePortResolver, VideoPortResolver {
+) {
 
-    private fun bestModel(providerId: String, modality: Modality): String? =
+    internal fun bestModel(providerId: String, modality: Modality): String? =
         catalog.models(providerId, modality).firstOrNull { it.enabled }?.id
 
-    override fun port(provider: com.create.core.model.Provider): ImageGenerationPort? = when (provider.type) {
+    internal fun imagePort(provider: com.create.core.model.Provider): ImageGenerationPort? = when (provider.type) {
         ProviderType.OPENAI_COMPATIBLE, ProviderType.CUSTOM ->
             bestModel(provider.id, Modality.IMAGE)?.let { modelId ->
                 OpenAiImageAdapter(client, provider.baseUrl ?: return null, modelId)
@@ -47,13 +47,33 @@ class MediaPortResolvers @Inject constructor(
         else -> null
     }
 
-    override fun port(provider: com.create.core.model.Provider): VideoGenerationPort? = when (provider.type) {
+    internal fun videoPort(provider: com.create.core.model.Provider): VideoGenerationPort? = when (provider.type) {
         ProviderType.OPENAI_COMPATIBLE, ProviderType.CUSTOM ->
             bestModel(provider.id, Modality.VIDEO)?.let { modelId ->
                 OpenAiVideoAdapter(client, provider.baseUrl ?: return null, modelId)
             }
         else -> null
     }
+}
+
+/** Adapter de imagen para el contrato ImagePortResolver. */
+@Singleton
+class MediaImagePortResolver @Inject constructor(
+    private val resolvers: MediaPortResolvers,
+) : ImagePortResolver {
+
+    override fun port(provider: com.create.core.model.Provider): ImageGenerationPort? =
+        resolvers.imagePort(provider)
+}
+
+/** Adapter de vídeo para el contrato VideoPortResolver. */
+@Singleton
+class MediaVideoPortResolver @Inject constructor(
+    private val resolvers: MediaPortResolvers,
+) : VideoPortResolver {
+
+    override fun port(provider: com.create.core.model.Provider): VideoGenerationPort? =
+        resolvers.videoPort(provider)
 }
 
 /** Router de imagen: mejor modelo con primera clave sana → siguiente modelo → siguiente proveedor. */

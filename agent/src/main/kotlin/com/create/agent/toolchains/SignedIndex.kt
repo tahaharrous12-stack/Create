@@ -2,24 +2,24 @@ package com.create.agent.toolchains
 
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.runAppResult
+import java.security.KeyFactory
 import java.security.PublicKey
 import java.security.Signature
 import java.util.Base64
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import net.i2p.crypto.eddsa.EdDSAPublicKey
 import net.i2p.crypto.eddsa.EdDSAEngine
+import net.i2p.crypto.eddsa.EdDSAPublicKey
 import net.i2p.crypto.eddsa.spec.EdDSANamedCurveTable
 import net.i2p.crypto.eddsa.spec.EdDSAPublicKeySpec
 
 /**
- * Índice de toolchains FIRMADO con Ed25519 (regla del proyecto: solo se
- * instala desde un índice firmado o una allowlist de URLs).
+ * Índice firmado Ed25519 (toolchains y actualizaciones de la app).
  *
- * Formato: JSON con "packages" y "signature" = firma Ed25519 (b64) del JSON
- * canónico de packages. Si la firma es inválida (o la clave no está configurada,
- * p. ej. placeholder en desarrollo), el índice remoto se RECHAZA completo y se
- * usa el catálogo builtin (allowlist dura de URLs de confianza).
+ * - Firma verificada con Ed25519 nativo (JDK 15+/Android 13+); en Android
+ *   antiguos cae al proveedor i2p incluido en la app.
+ * - Firma inválida o clave no configurada → índice RECHAZADO completo
+ *   (kill switch del catálogo remoto; queda el catálogo builtin/allowlist).
  */
 object SignedIndex {
 
@@ -60,7 +60,7 @@ object SignedIndex {
 
     fun verify(payload: ByteArray, signatureBase64: String): Boolean = runCatching {
         val publicKey = decodePublicKey(Base64.getDecoder().decode(trustedPublicKeyBase64))
-        val engine = EdDSAEngine()
+        val engine = newSignature()
         engine.initVerify(publicKey)
         engine.update(payload)
         engine.verify(Base64.getDecoder().decode(signatureBase64))
@@ -78,12 +78,17 @@ object SignedIndex {
         )
     }
 
+    internal fun newSignature(): Signature = try {
+        Signature.getInstance("Ed25519")
+    } catch (_: Exception) {
+        EdDSAEngine()
+    }
+
     internal fun decodePublicKey(encoded: ByteArray): PublicKey = runCatching {
-        java.security.KeyFactory.getInstance("Ed25519")
-            .generatePublic(java.security.spec.X509EncodedKeySpec(encoded))
+        KeyFactory.getInstance("Ed25519").generatePublic(java.security.spec.X509EncodedKeySpec(encoded))
     }.getOrElse {
         require(encoded.size == 32) { "Clave pública Ed25519 inválida" }
         val curve = EdDSANamedCurveTable.getByName("Ed25519")
-        EdDSAPublicKey(EdDSAPublicKeySpec(encoded, curve)) as PublicKey
+        EdDSAPublicKey(EdDSAPublicKeySpec(encoded, curve))
     }
 }

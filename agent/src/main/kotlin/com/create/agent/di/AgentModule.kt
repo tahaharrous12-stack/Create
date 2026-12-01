@@ -4,7 +4,8 @@ import com.create.agent.auto.AutoCodeEngine
 import com.create.agent.gateway.DefaultAgentGateway
 import com.create.agent.media.DefaultImageGenerationService
 import com.create.agent.media.DefaultVideoJobService
-import com.create.agent.media.MediaPortResolvers
+import com.create.agent.media.MediaImagePortResolver
+import com.create.agent.media.MediaVideoPortResolver
 import com.create.core.ai.ImageGenerationService
 import com.create.core.ai.ImagePortResolver
 import com.create.core.ai.VideoJobService
@@ -143,11 +144,11 @@ abstract class AgentBindsModule {
 
     @Binds
     @Singleton
-    abstract fun bindImagePortResolver(impl: MediaPortResolvers): ImagePortResolver
+    abstract fun bindImagePortResolver(impl: MediaImagePortResolver): ImagePortResolver
 
     @Binds
     @Singleton
-    abstract fun bindVideoPortResolver(impl: MediaPortResolvers): VideoPortResolver
+    abstract fun bindVideoPortResolver(impl: MediaVideoPortResolver): VideoPortResolver
 
     @Binds
     @Singleton

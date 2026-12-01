@@ -24,7 +24,7 @@ plugins {
  *   de los procesos directamente: se comunican por contratos en :core:*).
  */
 fun allowedDependenciesFor(modulePath: String): List<String> = when {
-    modulePath.startsWith(":feature:") -> listOf(":domain", ":core:")
+    modulePath.startsWith(":feature:") -> listOf(":domain", ":core:", ":game")
     modulePath == ":domain" -> listOf(":core:")
     modulePath.startsWith(":data:") -> listOf(":core:", ":data:")
     modulePath.startsWith(":core:") -> listOf(":core:")

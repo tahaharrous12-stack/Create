@@ -10,12 +10,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.AppSettings
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Dropdown
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.VideoCameraBack
 import androidx.compose.material.icons.filled.Web
@@ -144,7 +143,7 @@ fun AppDrawer(
             DrawerItem(Icons.Filled.Image, stringResource(R.string.nav_auto_image)) { onNavigate("auto-image") }
             DrawerItem(Icons.Filled.VideoCameraBack, stringResource(R.string.nav_auto_video)) { onNavigate("auto-video") }
             Spacer(modifier = Modifier.size(8.dp))
-            DrawerItem(Icons.Filled.AppSettings, stringResource(R.string.nav_settings)) { onOpenSettings() }
+            DrawerItem(Icons.Filled.Settings, stringResource(R.string.nav_settings)) { onOpenSettings() }
         }
     }
 }
