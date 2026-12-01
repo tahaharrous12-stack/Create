@@ -71,8 +71,8 @@ Ejecutar antes de cada commit/push. La CI lo hace en cada push.
 | B | Proveedores, adaptadores, cifrado AES-GCM/Keystore, router con failover, circuit breaker, catálogo, preset NVIDIA | ✔ |
 | C | UI estilo Claude, chat con streaming, ajustes, uso y Salud | ✔ |
 | D | Proyectos, SAF, mirror privado, editor y diffs | ✔ |
-| E | Agente y herramientas (fs, shell, git, web), modo Code y Auto Code, checkpoints JGit, STOP | ✔ (E2: proceso aislado :agent con DeathRecipient pendiente) |
-| F | Motores y toolchains versionados (JDK, SDK/aapt2/d8, Gradle, Godot, Lua, QuickJS, Python), pkg_update con verificación y rollback, build_app | pendiente |
-| G | Auto Image y Auto Video (jobs WorkManager) | pendiente |
+| E | Agente y herramientas (fs, shell, git, web), modo Code y Auto Code, checkpoints JGit, STOP | ✔ (proceso aislado :agent con DeathRecipient incluido) |
+| F | Motores y toolchains versionados (JDK, SDK/aapt2/d8, Gradle, Godot, Lua, QuickJS, Python), pkg_update con verificación y rollback, build_app | ✔ (HTML5 compila en el dispositivo; APK/AAB requieren instalar JDK+Gradle: pipeline listo y error accionable si falta) |
+| G | Auto Image y Auto Video (jobs WorkManager) | ✔ |
 | H | Sección Apps: estados, compilación con logs, historial, firma, instalación y exportación | pendiente |
 | I | Plugins, actualizaciones firmadas Ed25519, endurecimiento, accesibilidad, documentación | pendiente |
