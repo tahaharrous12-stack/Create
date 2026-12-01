@@ -26,6 +26,8 @@ dependencies {
     implementation(project(":feature:code"))
     implementation(project(":feature:autoimage"))
     implementation(project(":feature:autovideo"))
+    implementation(project(":feature:apps"))
+    implementation(project(":game"))
 
     // Solo para la agregación de DI (Hilt); la UI no usa data directamente.
     implementation(project(":data:chats"))

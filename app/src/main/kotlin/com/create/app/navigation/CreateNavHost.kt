@@ -113,7 +113,14 @@ fun CreateNavHost(modifier: Modifier = Modifier) {
             com.create.feature.projects.WorkspaceScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.APPS) {
-            PlaceholderScreen(title = stringResource(R.string.nav_apps), subtitle = stringResource(R.string.placeholder_block_h))
+            com.create.feature.apps.AppsScreen(
+                onContinueWithAi = { app ->
+                    navController.navigate("chat/continuar-${app.projectId}") {
+                        popUpTo(Routes.CREATE_CHAT) { inclusive = false }
+                    }
+                },
+                onBack = { navController.popBackStack() },
+            )
         }
         composable(Routes.CODE) {
             com.create.feature.code.CodeHomeScreen(

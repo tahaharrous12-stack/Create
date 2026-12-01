@@ -56,6 +56,10 @@ include(":feature:code")
 include(":feature:autoimage")
 include(":feature:autovideo")
 
+// Bloques H (Apps y :game) e I (plugins, actualizaciones, endurecimiento)
+include(":game")
+include(":feature:apps")
+
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)
 //  C: :feature:chat, :feature:settings, :feature:health

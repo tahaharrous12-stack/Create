@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Proceso :game: abre apps y juegos HTML5 en una WebView aislada.
+      Un fallo del render no tumba la UI (onRenderProcessGone controlado).
+    -->
+    <activity
+        android:name="com.create.game.GameActivity"
+        android:process=":game"
+        android:exported="false"
+        android:configChanges="orientation|screenSize|keyboardHidden" />
+
+</manifest>

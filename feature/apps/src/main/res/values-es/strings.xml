@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apps_title">Apps</string>
+    <string name="apps_empty">Sin apps todavía. La IA las crea desde un chat de proyecto o Auto Code.</string>
+    <string name="apps_open">Abrir</string>
+    <string name="apps_continue_ai">Continuar con IA</string>
+    <string name="apps_build">Compilar</string>
+    <string name="apps_cancel_build">Cancelar</string>
+    <string name="apps_build_target">Destino de compilación</string>
+    <string name="apps_history">Historial de compilaciones</string>
+    <string name="apps_install">Instalar APK</string>
+    <string name="apps_share">Compartir / exportar</string>
+    <string name="apps_revert">Revertir a esta build</string>
+    <string name="apps_model">Modelo para esta app</string>
+    <string name="apps_model_auto">Auto</string>
+    <string name="apps_building">Compilando…</string>
+    <string name="apps_build_done">Compilación terminada</string>
+    <string name="apps_delete">Eliminar app</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="close">Cerrar</string>
+    <string name="back">Atrás</string>
+</resources>

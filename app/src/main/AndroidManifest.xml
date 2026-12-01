@@ -10,6 +10,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Create">
 
+        <!-- Compartir/instalar artefactos de builds sin permisos amplios. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.create.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <!-- WorkManager con HiltWorkerFactory (Auto Video). -->
         <provider
             android:name="androidx.startup.InitializationProvider"
