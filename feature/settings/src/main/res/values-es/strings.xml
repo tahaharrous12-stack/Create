@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_providers">Proveedores y claves</string>
+    <string name="settings_models">Modelos</string>
+    <string name="settings_personalization">Personalización</string>
+    <string name="settings_engines">Motores y toolchains</string>
+    <string name="settings_engines_soon">Los gestiona la IA desde el bloque F. Nada que configurar aquí.</string>
+    <string name="settings_usage">Uso y coste</string>
+    <string name="settings_health">Salud</string>
+    <string name="providers_add_key">Añadir clave</string>
+    <string name="providers_key_label">Etiqueta de la clave</string>
+    <string name="providers_key_secret">Clave de API (se guarda cifrada)</string>
+    <string name="providers_no_keys">Sin claves todavía</string>
+    <string name="providers_sync">Sincronizar catálogo</string>
+    <string name="models_rank">Rank</string>
+    <string name="models_context">contexto</string>
+    <string name="personalization_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_dynamic_light">Dinámico claro</string>
+    <string name="theme_dynamic_dark">Dinámico oscuro</string>
+    <string name="personalization_language">Idioma</string>
+    <string name="language_system">Sistema</string>
+    <string name="language_en">English</string>
+    <string name="language_es">Español</string>
+    <string name="personalization_font">Tamaño de fuente</string>
+    <string name="personalization_instructions">Instrucciones globales</string>
+    <string name="personalization_instructions_hint">Se aplican a todas las conversaciones…</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="saved">Guardado</string>
+    <string name="usage_limit">Presupuesto diario (USD, vacío = sin límite)</string>
+    <string name="usage_spent_today">Gastado hoy</string>
+    <string name="usage_recent">Uso reciente</string>
+    <string name="usage_no_entries">Aún no hay uso registrado</string>
+    <string name="health_title_status">Estado</string>
+    <string name="health_models">modelos</string>
+    <string name="refresh">Actualizar</string>
+    <string name="add">Añadir</string>
+    <string name="delete">Eliminar</string>
+    <string name="back">Atrás</string>
+</resources>

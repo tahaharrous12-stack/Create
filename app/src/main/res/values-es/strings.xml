@@ -2,4 +2,9 @@
 <resources>
     <string name="app_name">Create</string>
     <string name="foundation_ready">Bloque A — Fundaciones: tema, Room y arquitectura listos.</string>
+    <string name="placeholder_creating">Creando chat…</string>
+    <string name="placeholder_block_d">llega con el bloque D (proyectos y SAF)</string>
+    <string name="placeholder_block_e">llega con el bloque E (agente y herramientas)</string>
+    <string name="placeholder_block_g">llega con el bloque G (imagen y vídeo)</string>
+    <string name="placeholder_block_h">llega con el bloque H (apps)</string>
 </resources>

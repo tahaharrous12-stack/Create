@@ -39,5 +39,6 @@
     <string name="health_models">models</string>
     <string name="refresh">Refresh</string>
     <string name="add">Add</string>
+    <string name="delete">Delete</string>
     <string name="back">Back</string>
 </resources>

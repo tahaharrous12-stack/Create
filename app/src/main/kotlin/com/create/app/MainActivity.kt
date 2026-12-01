@@ -1,62 +1,72 @@
 package com.create.app
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.create.core.common.settings.AppSettings
+import com.create.core.common.settings.AppLanguage
+import com.create.core.common.settings.SettingsRepository
 import com.create.core.designsystem.theme.CreateTheme
+import com.create.app.navigation.CreateNavHost
 import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 
-/**
- * Esqueleto del bloque A: verifica que tema, Hilt y módulos arrancan.
- * La UI completa estilo Claude (chat, drawer, artefactos, ajustes) llega en el bloque C.
- */
+@HiltViewModel
+class MainViewModel @Inject constructor(
+    settingsRepository: SettingsRepository,
+) : ViewModel() {
+
+    val settings: StateFlow<AppSettings> = settingsRepository.settings
+        .stateIn(viewModelScope, SharingStarted.Eagerly, AppSettings())
+}
+
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
         setContent {
-            CreateTheme {
-                Scaffold { innerPadding ->
-                    FoundationReadyScreen(modifier = Modifier.padding(innerPadding))
+            val viewModel: MainViewModel = hiltViewModel()
+            val settings by viewModel.settings.collectAsStateWithLifecycle()
+
+            // Idioma por app (AppCompat) según Ajustes → Personalización.
+            LaunchedEffect(settings.language) {
+                val locales = when (settings.language) {
+                    AppLanguage.SYSTEM -> LocaleListCompat.getEmptyLocaleList()
+                    AppLanguage.EN -> LocaleListCompat.forLanguageTags("en")
+                    AppLanguage.ES -> LocaleListCompat.forLanguageTags("es")
+                }
+                if (AppCompatDelegate.getApplicationLocales() != locales) {
+                    AppCompatDelegate.setApplicationLocales(locales)
+                }
+            }
+
+            CreateTheme(themeMode = settings.themeMode) {
+                // La escala de fuente del usuario solo afecta al texto.
+                val density = LocalDensity.current
+                CompositionLocalProvider(
+                    LocalDensity provides Density(density.density, density.fontScale * settings.fontScale),
+                ) {
+                    CreateNavHost()
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun FoundationReadyScreen(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            text = stringResource(R.string.app_name),
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = stringResource(R.string.foundation_ready),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
