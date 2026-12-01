@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projects_title">Proyectos</string>
+    <string name="projects_new">Nuevo proyecto</string>
+    <string name="projects_name">Nombre del proyecto</string>
+    <string name="projects_pick_folder">Elegir carpeta (SAF)</string>
+    <string name="projects_empty">Sin proyectos todavía. Crea uno y enlaza una carpeta.</string>
+    <string name="projects_sync">Sincronizar desde la carpeta</string>
+    <string name="projects_back">Atrás</string>
+    <string name="projects_files">Archivos</string>
+    <string name="projects_save">Guardar</string>
+    <string name="projects_diff">Diff</string>
+    <string name="projects_editor">Editor</string>
+    <string name="projects_saved">Guardado y volcado a la carpeta</string>
+    <string name="projects_no_saf">Este proyecto no tiene carpeta enlazada. Estará disponible al enlazarla.</string>
+    <string name="projects_conflicts">Conflictos</string>
+    <string name="cancel">Cancelar</string>
+</resources>

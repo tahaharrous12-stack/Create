@@ -104,7 +104,13 @@ fun CreateNavHost(modifier: Modifier = Modifier) {
         }
 
         composable(Routes.PROJECTS) {
-            PlaceholderScreen(title = stringResource(R.string.nav_projects), subtitle = stringResource(R.string.placeholder_block_d))
+            com.create.feature.projects.ProjectsScreen(
+                onOpenProject = { projectId -> navController.navigate("project/$projectId") },
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable("project/{projectId}") {
+            com.create.feature.projects.WorkspaceScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.APPS) {
             PlaceholderScreen(title = stringResource(R.string.nav_apps), subtitle = stringResource(R.string.placeholder_block_h))

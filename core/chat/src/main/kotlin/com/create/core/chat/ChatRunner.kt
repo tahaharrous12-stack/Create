@@ -17,5 +17,6 @@ interface ChatRunner {
         history: List<Message>,
         providerId: String?,
         modelId: String?,
+        projectInstructions: String? = null,
     ): Flow<LlmEvent>
 }

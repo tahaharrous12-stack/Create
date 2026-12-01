@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projects_title">Projects</string>
+    <string name="projects_new">New project</string>
+    <string name="projects_name">Project name</string>
+    <string name="projects_pick_folder">Choose folder (SAF)</string>
+    <string name="projects_empty">No projects yet. Create one and link a folder.</string>
+    <string name="projects_sync">Sync from folder</string>
+    <string name="projects_back">Back</string>
+    <string name="projects_files">Files</string>
+    <string name="projects_save">Save</string>
+    <string name="projects_diff">Diff</string>
+    <string name="projects_editor">Editor</string>
+    <string name="projects_saved">Saved and synced to the folder</string>
+    <string name="projects_no_saf">This project has no folder linked. It will be available when linked.</string>
+    <string name="projects_conflicts">Conflicts</string>
+    <string name="cancel">Cancel</string>
+</resources>

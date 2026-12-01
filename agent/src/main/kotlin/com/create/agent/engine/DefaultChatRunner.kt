@@ -35,11 +35,16 @@ class DefaultChatRunner @Inject constructor(
         history: List<Message>,
         providerId: String?,
         modelId: String?,
+        projectInstructions: String?,
     ) = flow {
         val instructions = settings.settings.first().globalInstructions
+        val combined = listOfNotNull(
+            instructions.takeIf { it.isNotBlank() }?.let { "Instrucciones del usuario:\n$it" },
+            projectInstructions?.takeIf { it.isNotBlank() }?.let { "Instrucciones del proyecto:\n$it" },
+        ).joinToString("\n\n")
         val request = LlmRequest(
             modelId = modelId ?: bestModelId(providerId) ?: "",
-            messages = buildMessages(mode, instructions, history),
+            messages = buildMessages(mode, combined, history),
         )
         emitAll(engine.stream(chatId, request, preferredProviderId = providerId, preferredModelId = request.modelId))
     }
@@ -58,16 +63,16 @@ class DefaultChatRunner @Inject constructor(
         return null
     }
 
-    internal fun buildMessages(mode: ChatMode, globalInstructions: String, history: List<Message>): List<ChatTurn> {
+    internal fun buildMessages(mode: ChatMode, extraInstructions: String, history: List<Message>): List<ChatTurn> {
         val system = buildString {
             append(BASE_PROMPT)
             modePromptFor(mode)?.let { prompt ->
                 append("\n\n")
                 append(prompt)
             }
-            if (globalInstructions.isNotBlank()) {
-                append("\n\nInstrucciones del usuario:\n")
-                append(globalInstructions)
+            if (extraInstructions.isNotBlank()) {
+                append("\n\n")
+                append(extraInstructions)
             }
         }
         return buildList {

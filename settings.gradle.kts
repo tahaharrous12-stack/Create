@@ -44,6 +44,10 @@ include(":data:chats")
 include(":feature:chat")
 include(":feature:settings")
 
+// Bloque D (proyectos, SAF, mirror, editor y diffs)
+include(":data:files")
+include(":feature:projects")
+
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)
 //  C: :feature:chat, :feature:settings, :feature:health

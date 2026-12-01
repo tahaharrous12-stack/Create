@@ -13,6 +13,7 @@ import com.create.core.chat.ArtifactKind
 import com.create.core.chat.ArtifactRepository
 import com.create.core.chat.ChatRepository
 import com.create.core.chat.ChatRunner
+import com.create.core.chat.ProjectRepository
 import com.create.core.chat.TranscriptRepository
 import com.create.core.common.result.CreateError
 import com.create.core.common.time.CreateClock
@@ -40,6 +41,7 @@ class ChatViewModel @Inject constructor(
     private val chatRepository: ChatRepository,
     private val transcript: TranscriptRepository,
     private val artifacts: ArtifactRepository,
+    private val projects: ProjectRepository,
     private val runner: ChatRunner,
     private val providers: ProviderKeyRepository,
     private val catalog: ModelCatalogRepository,
@@ -62,6 +64,7 @@ class ChatViewModel @Inject constructor(
         val error: CreateError? = null,
         val budgetWarning: LlmEvent.BudgetWarning? = null,
         val attachments: List<String> = emptyList(),
+        val projectInstructions: String? = null,
     ) {
 
         fun modelLabel(defaultLabel: String): String {
@@ -93,6 +96,11 @@ class ChatViewModel @Inject constructor(
             chatRepository.get(chatId)?.let { chat ->
                 _state.update {
                     it.copy(title = chat.title, mode = chat.mode, providerId = chat.providerId, modelId = chat.modelId)
+                }
+                chat.projectId?.let { projectId ->
+                    projects.get(projectId)?.instructions?.let { instructions ->
+                        _state.update { it.copy(projectInstructions = instructions) }
+                    }
                 }
             }
         }
@@ -206,8 +214,14 @@ class ChatViewModel @Inject constructor(
             var cancelled = false
             try {
                 val snapshot = _state.value
-                runner.stream(chatId, snapshot.mode, history, snapshot.providerId, snapshot.modelId)
-                    .collect { event ->
+                runner.stream(
+                    chatId = chatId,
+                    mode = snapshot.mode,
+                    history = history,
+                    providerId = snapshot.providerId,
+                    modelId = snapshot.modelId,
+                    projectInstructions = snapshot.projectInstructions,
+                ).collect { event ->
                         when (event) {
                             is LlmEvent.Token -> {
                                 buffer.append(event.delta)
