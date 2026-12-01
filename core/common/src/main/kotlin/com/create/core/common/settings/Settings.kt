@@ -22,6 +22,7 @@ data class AppSettings(
     val language: AppLanguage = AppLanguage.SYSTEM,
     val globalInstructions: String = "",
     val fontScale: Float = 1.0f,
+    val autoUpdateToolchains: Boolean = false,
 )
 
 /** Contrato de Ajustes; implementado con DataStore en :data:settings. */
@@ -36,4 +37,6 @@ interface SettingsRepository {
     suspend fun setGlobalInstructions(text: String)
 
     suspend fun setFontScale(scale: Float)
+
+    suspend fun setAutoUpdateToolchains(enabled: Boolean)
 }

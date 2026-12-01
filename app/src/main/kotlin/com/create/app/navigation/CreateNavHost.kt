@@ -94,7 +94,7 @@ fun CreateNavHost(modifier: Modifier = Modifier) {
             PersonalizationScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS_ENGINES) {
-            EnginesPlaceholderScreen(onBack = { navController.popBackStack() })
+            com.create.feature.settings.ToolchainsScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS_USAGE) {
             UsageScreen(onBack = { navController.popBackStack() })

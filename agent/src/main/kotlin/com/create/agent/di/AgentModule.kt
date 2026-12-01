@@ -4,20 +4,29 @@ import com.create.agent.auto.AutoCodeEngine
 import com.create.agent.gateway.DefaultAgentGateway
 import com.create.agent.net.DefaultLlmPortResolver
 import com.create.agent.sync.CatalogSyncer
+import com.create.agent.toolchains.OkHttpToolchainDownloader
+import com.create.agent.toolchains.PackageManager
+import com.create.agent.toolchains.BuildManager
+import com.create.agent.toolchains.ToolchainDownloader
+import com.create.agent.toolchains.ToolchainsRepositoryImpl
 import com.create.core.ai.AutoCodeRunner
 import com.create.core.ai.CatalogSynchronizer
 import com.create.core.ai.LlmPortResolver
 import com.create.core.ai.ModelListResolver
 import com.create.core.chat.AgentGateway
 import com.create.core.chat.ChatRunner
+import com.create.core.chat.ToolchainsRepository
 import com.create.agent.engine.DefaultChatRunner
 import com.create.sandbox.SandboxPolicy
 import com.create.sandbox.ShellRunner
+import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import java.io.File
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 import okhttp3.OkHttpClient
@@ -41,6 +50,38 @@ object AgentProvidesModule {
     @Provides
     @Singleton
     fun provideShellRunner(policy: SandboxPolicy): ShellRunner = ShellRunner(policy)
+
+    @Provides
+    @Singleton
+    fun provideToolchainsRoot(@ApplicationContext context: Context): File =
+        File(context.filesDir, "toolchains")
+
+    @Provides
+    @Singleton
+    fun provideFilesRoot(@ApplicationContext context: Context): File = context.filesDir
+
+    @Provides
+    @Singleton
+    fun provideToolchainDownloader(client: OkHttpClient): ToolchainDownloader =
+        OkHttpToolchainDownloader(client)
+
+    @Provides
+    @Singleton
+    fun providePackageManager(
+        toolchainsRoot: File,
+        downloader: ToolchainDownloader,
+        shellRunner: ShellRunner,
+        clock: com.create.core.common.time.CreateClock,
+    ): PackageManager = PackageManager(toolchainsRoot, downloader, shellRunner, clock)
+
+    @Provides
+    @Singleton
+    fun provideBuildManager(
+        filesRoot: File,
+        packageManager: PackageManager,
+        shellRunner: ShellRunner,
+        keyVault: com.create.core.security.KeyVault,
+    ): BuildManager = BuildManager(filesRoot, packageManager, shellRunner, keyVault)
 }
 
 @Module
@@ -70,4 +111,8 @@ abstract class AgentBindsModule {
     @Binds
     @Singleton
     abstract fun bindAgentGateway(impl: DefaultAgentGateway): AgentGateway
+
+    @Binds
+    @Singleton
+    abstract fun bindToolchainsRepository(impl: ToolchainsRepositoryImpl): ToolchainsRepository
 }

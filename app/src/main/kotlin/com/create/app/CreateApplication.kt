@@ -24,6 +24,7 @@ class CreateApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        FlavorConfig.apply()
         applicationScope.launch {
             providers.ensureNvidiaPreset()
         }

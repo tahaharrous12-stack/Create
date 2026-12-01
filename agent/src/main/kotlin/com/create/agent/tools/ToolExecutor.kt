@@ -19,6 +19,8 @@ class ToolExecutor @Inject constructor(
     private val shellRunner: ShellRunner,
     private val okHttpClient: okhttp3.OkHttpClient,
     private val policy: SandboxPolicy,
+    private val pkgManager: com.create.agent.toolchains.PackageManager,
+    private val buildManager: com.create.agent.toolchains.BuildManager,
     private val clock: CreateClock,
 ) {
 
@@ -30,6 +32,11 @@ class ToolExecutor @Inject constructor(
         GlobTool(),
         ShellTool(shellRunner),
         WebFetchTool(okHttpClient, policy),
+        PkgListTool(pkgManager),
+        PkgCheckTool(pkgManager),
+        PkgUpdateTool(pkgManager),
+        PkgRollbackTool(pkgManager),
+        BuildAppTool(buildManager),
     ).associateBy { it.name }
 
     fun toolNames(): List<String> = tools.keys.toList()

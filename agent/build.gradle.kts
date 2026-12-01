@@ -18,6 +18,7 @@ dependencies {
 
     implementation(libs.okhttp)
     implementation(libs.jgit)
+    implementation(libs.eddsa)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit4)

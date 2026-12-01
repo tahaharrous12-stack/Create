@@ -1,6 +1,11 @@
 package com.create.agent.tools
 
+import com.create.agent.toolchains.BuildManager
+import com.create.agent.toolchains.FakeDownloader
+import com.create.agent.toolchains.PackageManager
 import com.create.core.common.time.CreateClock
+import com.create.core.security.KeyVault
+import com.create.core.security.SoftwareKeyWrapper
 import com.create.data.db.dao.ToolCallDao
 import com.create.data.db.entity.ExecutedToolCallEntity
 import com.create.sandbox.SandboxPolicy
@@ -65,6 +70,23 @@ class ToolsTest {
         shellRunner = ShellRunner(SandboxPolicy(scriptTimeoutMillis = 1_000)),
         okHttpClient = okhttp3.OkHttpClient(),
         policy = SandboxPolicy(),
+        pkgManager = PackageManager(
+            toolchainsRoot = File(tempDir, "toolchains"),
+            downloader = FakeDownloader(ByteArray(0)),
+            shellRunner = ShellRunner(SandboxPolicy()),
+            clock = FixedClock(),
+        ),
+        buildManager = BuildManager(
+            filesRoot = File(tempDir, "files"),
+            packageManager = PackageManager(
+                toolchainsRoot = File(tempDir, "toolchains"),
+                downloader = FakeDownloader(ByteArray(0)),
+                shellRunner = ShellRunner(SandboxPolicy()),
+                clock = FixedClock(),
+            ),
+            shellRunner = ShellRunner(SandboxPolicy()),
+            keyVault = KeyVault(SoftwareKeyWrapper(), File(tempDir, "keys")),
+        ),
         clock = FixedClock(),
     )
 
