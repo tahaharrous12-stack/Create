@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_providers">Providers and keys</string>
+    <string name="settings_models">Models</string>
+    <string name="settings_personalization">Personalization</string>
+    <string name="settings_engines">Engines and toolchains</string>
+    <string name="settings_engines_soon">Managed by the AI from block F. Nothing to configure here.</string>
+    <string name="settings_usage">Usage and cost</string>
+    <string name="settings_health">Health</string>
+    <string name="providers_add_key">Add key</string>
+    <string name="providers_key_label">Key label</string>
+    <string name="providers_key_secret">API key (stored encrypted)</string>
+    <string name="providers_no_keys">No keys yet</string>
+    <string name="providers_sync">Sync catalog</string>
+    <string name="models_rank">Rank</string>
+    <string name="models_context">context</string>
+    <string name="personalization_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_dynamic_light">Dynamic light</string>
+    <string name="theme_dynamic_dark">Dynamic dark</string>
+    <string name="personalization_language">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_en">English</string>
+    <string name="language_es">Español</string>
+    <string name="personalization_font">Font size</string>
+    <string name="personalization_instructions">Global instructions</string>
+    <string name="personalization_instructions_hint">Applied to every conversation…</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="saved">Saved</string>
+    <string name="usage_limit">Daily budget (USD, empty = unlimited)</string>
+    <string name="usage_spent_today">Spent today</string>
+    <string name="usage_recent">Recent usage</string>
+    <string name="usage_no_entries">No usage recorded yet</string>
+    <string name="health_title_status">Status</string>
+    <string name="health_models">models</string>
+    <string name="refresh">Refresh</string>
+    <string name="add">Add</string>
+    <string name="back">Back</string>
+</resources>
