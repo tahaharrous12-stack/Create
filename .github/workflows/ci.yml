@@ -37,7 +37,7 @@ jobs:
         run: >
           gradle :core:common:test :core:model:test :core:ai:test :core:security:test :core:chat:test
           :data:db:test :data:providers:test :data:settings:test :data:chats:test :data:files:test
-          :agent:test :app:testFullDebugUnitTest --stacktrace
+          :sandbox:test :agent:test :app:testFullDebugUnitTest --stacktrace
 
       - name: Ensamblar flavors full y play
         run: gradle :app:assembleFullDebug :app:assemblePlayDebug --stacktrace

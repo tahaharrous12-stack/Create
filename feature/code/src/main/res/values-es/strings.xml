@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autocode_title">Auto Code</string>
+    <string name="autocode_goal">Objetivo para la IA…</string>
+    <string name="autocode_start">Iniciar sesión</string>
+    <string name="autocode_stop">PARAR</string>
+    <string name="autocode_limits">Límites: %1$d pasos · %2$s tokens · %3$d min · máx %4$s USD</string>
+    <string name="autocode_project">Proyecto</string>
+    <string name="autocode_needs_project">Crea antes un proyecto (Proyectos).</string>
+    <string name="autocode_approve_title">Aprobar %1$s (%2$s)</string>
+    <string name="autocode_approve">Aprobar</string>
+    <string name="autocode_deny">Denegar</string>
+    <string name="autocode_revert_step">Revertir último paso</string>
+    <string name="autocode_revert_session">Revertir sesión</string>
+    <string name="autocode_finished">Terminado: %1$s</string>
+    <string name="autocode_running">Ejecutando… paso %1$d</string>
+    <string name="code_title">Code</string>
+    <string name="code_open_chat">Abrir chat Code</string>
+    <string name="code_needs_project">Crea antes un proyecto (Proyectos).</string>
+    <string name="autocode_auto_approve">Auto-aprobar herramientas</string>
+    <string name="cancel">Cancelar</string>
+    <string name="back">Atrás</string>
+</resources>

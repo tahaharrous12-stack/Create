@@ -1,12 +1,19 @@
 package com.create.agent.di
 
+import com.create.agent.auto.AutoCodeEngine
 import com.create.agent.net.DefaultLlmPortResolver
 import com.create.agent.sync.CatalogSyncer
+import com.create.core.ai.AutoCodeRunner
 import com.create.core.ai.CatalogSynchronizer
 import com.create.core.ai.LlmPortResolver
 import com.create.core.ai.ModelListResolver
+import com.create.core.chat.ChatRunner
+import com.create.agent.engine.DefaultChatRunner
+import com.create.sandbox.SandboxPolicy
+import com.create.sandbox.ShellRunner
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import java.util.concurrent.TimeUnit
@@ -24,6 +31,14 @@ object AgentProvidesModule {
         .readTimeout(120, TimeUnit.SECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
         .build()
+
+    @Provides
+    @Singleton
+    fun provideSandboxPolicy(): SandboxPolicy = SandboxPolicy()
+
+    @Provides
+    @Singleton
+    fun provideShellRunner(policy: SandboxPolicy): ShellRunner = ShellRunner(policy)
 }
 
 @Module
@@ -41,4 +56,12 @@ abstract class AgentBindsModule {
     @Binds
     @Singleton
     abstract fun bindCatalogSynchronizer(impl: CatalogSyncer): CatalogSynchronizer
+
+    @Binds
+    @Singleton
+    abstract fun bindChatRunner(impl: DefaultChatRunner): ChatRunner
+
+    @Binds
+    @Singleton
+    abstract fun bindAutoCodeRunner(impl: AutoCodeEngine): AutoCodeRunner
 }

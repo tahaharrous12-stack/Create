@@ -48,6 +48,10 @@ include(":feature:settings")
 include(":data:files")
 include(":feature:projects")
 
+// Bloque E (agente y herramientas, Code y Auto Code, checkpoints, STOP)
+include(":sandbox")
+include(":feature:code")
+
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)
 //  C: :feature:chat, :feature:settings, :feature:health

@@ -9,10 +9,15 @@ android {
 
 dependencies {
     implementation(project(":core:ai"))
+    implementation(project(":core:chat"))
     implementation(project(":core:common"))
     implementation(project(":data:providers"))
+    implementation(project(":data:db"))
+    implementation(project(":data:files"))
+    implementation(project(":sandbox"))
 
     implementation(libs.okhttp)
+    implementation(libs.jgit)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit4)

@@ -116,10 +116,13 @@ fun CreateNavHost(modifier: Modifier = Modifier) {
             PlaceholderScreen(title = stringResource(R.string.nav_apps), subtitle = stringResource(R.string.placeholder_block_h))
         }
         composable(Routes.CODE) {
-            PlaceholderScreen(title = stringResource(R.string.nav_code), subtitle = stringResource(R.string.placeholder_block_e))
+            com.create.feature.code.CodeHomeScreen(
+                onOpenChat = { chatId -> navController.navigate(Routes.chat(chatId)) },
+                onBack = { navController.popBackStack() },
+            )
         }
         composable(Routes.AUTO_CODE) {
-            PlaceholderScreen(title = stringResource(R.string.nav_auto_code), subtitle = stringResource(R.string.placeholder_block_e))
+            com.create.feature.code.AutoCodeScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.AUTO_IMAGE) {
             PlaceholderScreen(title = stringResource(R.string.nav_auto_image), subtitle = stringResource(R.string.placeholder_block_g))
