@@ -1,12 +1,14 @@
 package com.create.agent.di
 
 import com.create.agent.auto.AutoCodeEngine
+import com.create.agent.gateway.DefaultAgentGateway
 import com.create.agent.net.DefaultLlmPortResolver
 import com.create.agent.sync.CatalogSyncer
 import com.create.core.ai.AutoCodeRunner
 import com.create.core.ai.CatalogSynchronizer
 import com.create.core.ai.LlmPortResolver
 import com.create.core.ai.ModelListResolver
+import com.create.core.chat.AgentGateway
 import com.create.core.chat.ChatRunner
 import com.create.agent.engine.DefaultChatRunner
 import com.create.sandbox.SandboxPolicy
@@ -64,4 +66,8 @@ abstract class AgentBindsModule {
     @Binds
     @Singleton
     abstract fun bindAutoCodeRunner(impl: AutoCodeEngine): AutoCodeRunner
+
+    @Binds
+    @Singleton
+    abstract fun bindAgentGateway(impl: DefaultAgentGateway): AgentGateway
 }

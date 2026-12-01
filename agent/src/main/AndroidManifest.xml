@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Proceso aislado del agente (red de IA, claves y herramientas).
+      Un fallo nativo solo mata :agent; la UI detecta la muerte con
+      DeathRecipient y ofrece reanudar.
+    -->
+    <service
+        android:name="com.create.agent.service.AgentService"
+        android:process=":agent"
+        android:exported="false" />
+
+</manifest>

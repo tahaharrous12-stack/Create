@@ -11,8 +11,8 @@ import com.create.core.ai.UsageRepository
 import com.create.core.chat.Artifact
 import com.create.core.chat.ArtifactKind
 import com.create.core.chat.ArtifactRepository
+import com.create.core.chat.AgentGateway
 import com.create.core.chat.ChatRepository
-import com.create.core.chat.ChatRunner
 import com.create.core.chat.ProjectRepository
 import com.create.core.chat.TranscriptRepository
 import com.create.core.common.result.CreateError
@@ -42,7 +42,7 @@ class ChatViewModel @Inject constructor(
     private val transcript: TranscriptRepository,
     private val artifacts: ArtifactRepository,
     private val projects: ProjectRepository,
-    private val runner: ChatRunner,
+    private val runner: AgentGateway,
     private val providers: ProviderKeyRepository,
     private val catalog: ModelCatalogRepository,
     private val usage: UsageRepository,
@@ -65,6 +65,7 @@ class ChatViewModel @Inject constructor(
         val budgetWarning: LlmEvent.BudgetWarning? = null,
         val attachments: List<String> = emptyList(),
         val projectInstructions: String? = null,
+        val agentDead: Boolean = false,
     ) {
 
         fun modelLabel(defaultLabel: String): String {
@@ -109,6 +110,11 @@ class ChatViewModel @Inject constructor(
         }
         viewModelScope.launch {
             artifacts.artifacts(chatId).collect { list -> _state.update { it.copy(artifacts = list) } }
+        }
+        viewModelScope.launch {
+            runner.connectionState.collect { connection ->
+                _state.update { it.copy(agentDead = connection == com.create.core.chat.AgentConnectionState.DEAD) }
+            }
         }
         viewModelScope.launch { refreshModels() }
     }
@@ -174,9 +180,15 @@ class ChatViewModel @Inject constructor(
         }
     }
 
-    /** STOP: cancela el stream y guarda el contenido parcial como mensaje. */
+    /** STOP: cancela el stream local y avisa al proceso :agent. */
     fun stop() {
         streamJob?.cancel()
+        runner.stop()
+    }
+
+    /** Reanudar tras la muerte del proceso agente. */
+    fun resumeAgent() {
+        runner.reconnect()
     }
 
     fun regenerate() {

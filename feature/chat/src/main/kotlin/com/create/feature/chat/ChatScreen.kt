@@ -116,6 +116,23 @@ fun ChatScreen(
                 )
             },
             bottomBar = {
+                if (state.agentDead) {
+                    androidx.compose.material3.Surface(tonalElevation = 4.dp) {
+                        androidx.compose.foundation.layout.Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = "El proceso del agente se cerró inesperadamente.",
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButton(onClick = viewModel::resumeAgent) { Text("Reanudar") }
+                        }
+                    }
+                }
                 Composer(
                     mode = state.mode,
                     modelLabel = state.modelLabel(stringResource(R.string.model_auto)),
