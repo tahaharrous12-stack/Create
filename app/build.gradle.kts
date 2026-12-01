@@ -9,8 +9,36 @@ android {
 
     defaultConfig {
         applicationId = "com.create.app"
-        versionCode = 1
-        versionName = "0.3.0"
+
+        // Versión definida en UN ÚNICO SITIO: gradle.properties (create.*).
+        versionCode = findProperty("create.versionCode")?.toString()?.toIntOrNull() ?: 1
+        versionName = findProperty("create.versionName")?.toString() ?: "1.0.0"
+    }
+
+    // ABIs: el APK universal cubre todos los dispositivos; los splits preparan el
+    // terreno para librerías nativas futuras (Chaquopy/Godot). Hoy no hay .so en
+    // el proyecto, así que los tres APK son equivalentes en contenido y tamaño;
+    // en cuanto se añadan .so, el split evita arrastrar ABIs innecesarias.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = true
+        }
+    }
+
+    // 16 KB: las .so futuras se alinean a 16 KB automáticamente (AGP ≥ 8.5.1 con
+    // compileSdk 35 y useLegacyPackaging=false, fijado en el plugin de convención).
+    // Verificación: zipalign -c -v -P 16 4 <apk> | grep '\.so'
+    packaging {
+        resources {
+            excludes += setOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "/META-INF/DEPENDENCIES",
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+            )
+        }
     }
 }
 

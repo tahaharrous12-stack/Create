@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fullBackupContent para Android 11 y anteriores: mismas exclusiones. -->
+<full-backup-content>
+    <exclude domain="database" path="." />
+    <exclude domain="file" path="keys" />
+    <exclude domain="file" path="keystores" />
+    <exclude domain="file" path="toolchains" />
+    <exclude domain="file" path="updates" />
+</full-backup-content>
