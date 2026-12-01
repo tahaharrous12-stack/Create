@@ -20,6 +20,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Create">
 
+        <!-- Metadatos del creador (v1.0.0 — Taha) -->
+        <meta-data
+            android:name="creator"
+            android:value="Taha" />
+
         <!-- Compartir/instalar artefactos de builds sin permisos amplios. -->
         <provider
             android:name="androidx.core.content.FileProvider"
