@@ -69,9 +69,9 @@ Ejecutar antes de cada commit/push. La CI lo hace en cada push.
 |---|---|---|
 | A | Repo, build-logic, :core:*, :data:db, tema, CI, verify-secrets | ✔ |
 | B | Proveedores, adaptadores, cifrado AES-GCM/Keystore, router con failover, circuit breaker, catálogo, preset NVIDIA | ✔ |
-| C | UI estilo Claude, chat con streaming, ajustes, uso y Salud | pendiente |
-| D | Proyectos, SAF, mirror privado, editor y diffs | pendiente |
-| E | Agente y herramientas (fs, shell, git, web), modo Code y Auto Code, checkpoints JGit, STOP | pendiente |
+| C | UI estilo Claude, chat con streaming, ajustes, uso y Salud | ✔ |
+| D | Proyectos, SAF, mirror privado, editor y diffs | ✔ |
+| E | Agente y herramientas (fs, shell, git, web), modo Code y Auto Code, checkpoints JGit, STOP | ✔ (E2: proceso aislado :agent con DeathRecipient pendiente) |
 | F | Motores y toolchains versionados (JDK, SDK/aapt2/d8, Gradle, Godot, Lua, QuickJS, Python), pkg_update con verificación y rollback, build_app | pendiente |
 | G | Auto Image y Auto Video (jobs WorkManager) | pendiente |
 | H | Sección Apps: estados, compilación con logs, historial, firma, instalación y exportación | pendiente |
