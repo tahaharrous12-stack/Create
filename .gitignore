@@ -22,3 +22,6 @@ captures/
 .DS_Store
 *.hprof
 *.log
+
+*.apk
+!app/build/outputs/apk/**

@@ -31,7 +31,7 @@ fun allowedDependenciesFor(modulePath: String): List<String> = when {
     modulePath.startsWith(":agent") || modulePath.startsWith(":game") ->
         listOf(":core:", ":data:", ":sandbox")
     modulePath.startsWith(":sandbox") -> listOf(":core:")
-    modulePath.startsWith(":app") -> listOf(":core:", ":data:", ":domain", ":feature:")
+    modulePath.startsWith(":app") -> listOf(":core:", ":data:", ":domain", ":feature:", ":agent", ":sandbox", ":game")
     else -> emptyList()
 }
 
