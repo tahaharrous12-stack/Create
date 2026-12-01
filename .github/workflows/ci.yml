@@ -34,7 +34,9 @@ jobs:
         run: gradle checkModuleGraph --stacktrace
 
       - name: Pruebas unitarias
-        run: gradle :core:common:test :core:model:test :data:db:test :app:testFullDebugUnitTest --stacktrace
+        run: >
+          gradle :core:common:test :core:model:test :core:ai:test :core:security:test
+          :data:db:test :data:providers:test :agent:test :app:testFullDebugUnitTest --stacktrace
 
       - name: Ensamblar flavors full y play
         run: gradle :app:assembleFullDebug :app:assemblePlayDebug --stacktrace

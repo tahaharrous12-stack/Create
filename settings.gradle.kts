@@ -30,6 +30,12 @@ include(":core:model")
 include(":core:designsystem")
 include(":data:db")
 
+// Bloque B (proveedores, cifrado, router, catálogo)
+include(":core:ai")
+include(":core:security")
+include(":data:providers")
+include(":agent")
+
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)
 //  C: :feature:chat, :feature:settings, :feature:health

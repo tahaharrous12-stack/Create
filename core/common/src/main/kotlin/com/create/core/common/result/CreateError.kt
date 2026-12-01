@@ -21,28 +21,28 @@ sealed class CreateError(
         CreateError(messageText = "Límite de peticiones alcanzado (429)")
 
     /** Cuota/créditos agotados en el proveedor. */
-    data class Quota(val scope: String? = null) :
-        CreateError(messageText = "Cuota agotada en el proveedor")
+    data class Quota(val scope: String? = null, val detail: String? = null) :
+        CreateError(messageText = detail?.let { "Cuota agotada: $it" } ?: "Cuota agotada en el proveedor")
 
     /** Ventana de contexto excedida. */
     data class ContextWindow(val excessTokens: Long? = null) :
         CreateError(messageText = "Ventana de contexto excedida")
 
     /** Modelo inexistente, desplegado o no disponible para la clave. */
-    data class Model(val modelId: String? = null) :
-        CreateError(messageText = "Modelo no disponible")
+    data class Model(val modelId: String? = null, val detail: String? = null) :
+        CreateError(messageText = detail?.let { "Modelo no disponible: $it" } ?: "Modelo no disponible")
 
     /** Error 5xx del proveedor. */
-    data class Server(val code: Int? = null) :
-        CreateError(messageText = "Error del servidor del proveedor")
+    data class Server(val code: Int? = null, val detail: String? = null) :
+        CreateError(messageText = detail?.let { "Error del servidor ($code): $it" } ?: "Error del servidor del proveedor")
 
     /** Fallo de red (DNS, timeout, conexión). */
     data class Network(override val cause: Throwable? = null) :
         CreateError(messageText = "Error de red", cause = cause)
 
     /** Contenido bloqueado por filtros del proveedor. */
-    data class Filter(val category: String? = null) :
-        CreateError(messageText = "Contenido filtrado por el proveedor")
+    data class Filter(val category: String? = null, val detail: String? = null) :
+        CreateError(messageText = detail?.let { "Contenido filtrado: $it" } ?: "Contenido filtrado por el proveedor")
 
     /** Petición malformada o error local no clasificable. */
     data class Bad(val detail: String? = null, override val cause: Throwable? = null) :

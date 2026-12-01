@@ -30,7 +30,11 @@ Estudio de IA para Android, open source (MIT), para crear **código, juegos, app
 | `:core:common` | `AppResult`, `CreateError` (AUTH, RATE_LIMIT, QUOTA, CONTEXT, MODEL, SERVER, NETWORK, FILTER, BAD, CANCELLED), dispatchers Hilt, escrituras atómicas, JSONL, logger, reloj |
 | `:core:model` | Modelos de dominio puros (Chat, Message, Project, Provider, ModelInfo, Usage, Build, AppEntry, Job, Toolchain, Prompt) |
 | `:core:designsystem` | Tema claro/oscuro/dinámico, tipografía, formas |
-| `:data:db` | Room v1: proyectos, chats, uso (ledger), `executed_tool_calls` (deduplicación de tool calls) |
+| `:data:db` | Room v2: proyectos, chats, uso (ledger), `executed_tool_calls`, providers, `api_keys` cifradas, models |
+| `:core:ai` | Contratos del router: LlmPort, planner "mejor primero", circuit breaker, presupuesto, preset NVIDIA |
+| `:core:security` | AES-GCM + DEK envuelta por AndroidKeyStore; claves nunca en claro en disco |
+| `:data:providers` | Repositorios de proveedores/claves/catálogo/uso/salud sobre Room + KeyVault |
+| `:agent` | Adaptadores (OpenAI-compatible/NVIDIA, Anthropic, Gemini), failover "mejor primero" (solo antes del primer token), sincronización de catálogo. Aislamiento de proceso real en el bloque E |
 | `:app` | Esqueleto ejecutable (la UI completa llega en el bloque C) |
 
 ## Compilar
@@ -64,7 +68,7 @@ Ejecutar antes de cada commit/push. La CI lo hace en cada push.
 | Bloque | Contenido | Estado |
 |---|---|---|
 | A | Repo, build-logic, :core:*, :data:db, tema, CI, verify-secrets | ✔ |
-| B | Proveedores, adaptadores, cifrado AES-GCM/Keystore, router con failover, circuit breaker, catálogo, preset NVIDIA | pendiente |
+| B | Proveedores, adaptadores, cifrado AES-GCM/Keystore, router con failover, circuit breaker, catálogo, preset NVIDIA | ✔ |
 | C | UI estilo Claude, chat con streaming, ajustes, uso y Salud | pendiente |
 | D | Proyectos, SAF, mirror privado, editor y diffs | pendiente |
 | E | Agente y herramientas (fs, shell, git, web), modo Code y Auto Code, checkpoints JGit, STOP | pendiente |
