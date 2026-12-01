@@ -87,6 +87,7 @@ class ToolsTest {
             shellRunner = ShellRunner(SandboxPolicy()),
             keyVault = KeyVault(SoftwareKeyWrapper(), File(tempDir, "keys")),
         ),
+        pluginRegistry = com.create.agent.plugins.PluginRegistry(okhttp3.OkHttpClient()),
         clock = FixedClock(),
     )
 

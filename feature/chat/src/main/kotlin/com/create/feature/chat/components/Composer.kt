@@ -8,10 +8,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.FilterChip
@@ -34,25 +36,48 @@ import androidx.compose.ui.unit.dp
 import com.create.core.model.ChatMode
 import com.create.feature.chat.R
 
-/** Compositor inferior: texto, adjuntos, selector de modo y selector de modelo. */
+/** Compositor inferior: texto, adjuntos, voz, comandos "/", modos y modelo. */
 @Composable
 fun Composer(
     mode: ChatMode,
     modelLabel: String,
     attachments: List<String>,
     streaming: Boolean,
+    promptSuggestions: List<Pair<String, String>>,
     onSend: (String) -> Unit,
     onStop: () -> Unit,
     onSetMode: (ChatMode) -> Unit,
     onOpenModelSelector: () -> Unit,
     onAddAttachment: (String) -> Unit,
     onRemoveAttachment: (String) -> Unit,
+    onVoiceInput: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var text by rememberSaveable { mutableStateOf("") }
+    val showSuggestions = text.startsWith("/") && !text.contains(' ')
 
     Surface(tonalElevation = 2.dp) {
         Column(modifier = modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
+            if (showSuggestions) {
+                Column(modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+                    promptSuggestions
+                        .filter { it.first.startsWith(text.removePrefix("/"), ignoreCase = true) }
+                        .take(4)
+                        .forEach { (title, body) ->
+                            Text(
+                                text = "/$title — $body",
+                                style = MaterialTheme.typography.labelSmall,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        text = body
+                                        onVoiceInput(body)
+                                    }
+                                    .padding(6.dp),
+                            )
+                        }
+                }
+            }
             if (attachments.isNotEmpty()) {
                 Row(
                     modifier = Modifier
@@ -83,6 +108,9 @@ fun Composer(
             Row(verticalAlignment = Alignment.Bottom) {
                 IconButton(onClick = { onAddAttachment("archivo-${attachments.size + 1}") }) {
                     Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.attach))
+                }
+                IconButton(onClick = { onVoiceInput("") }) {
+                    Icon(Icons.Filled.Mic, contentDescription = "Voz")
                 }
                 OutlinedTextField(
                     value = text,

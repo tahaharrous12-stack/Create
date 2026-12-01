@@ -29,8 +29,9 @@ class CreateAndroidApplicationPlugin : Plugin<Project> {
                         isMinifyEnabled = false
                     }
                     release {
-                        // Minify/R8 se activa en el bloque I (endurecimiento), junto con sus reglas.
-                        isMinifyEnabled = false
+                        // Endurecimiento (bloque I): R8 + shrinkResources con reglas revisadas.
+                        isMinifyEnabled = true
+                        isShrinkResources = true
                         proguardFiles(
                             getDefaultProguardFile("proguard-android-optimize.txt"),
                             "proguard-rules.pro",

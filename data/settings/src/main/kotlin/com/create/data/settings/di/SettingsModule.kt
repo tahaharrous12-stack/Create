@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import com.create.core.common.settings.SettingsBackup
 import com.create.core.common.settings.SettingsRepository
+import com.create.data.settings.BackupManager
 import com.create.data.settings.DataStoreSettingsRepository
 import dagger.Binds
 import dagger.Module
@@ -21,6 +23,9 @@ abstract class SettingsBindsModule {
 
     @Binds
     abstract fun bindSettingsRepository(impl: DataStoreSettingsRepository): SettingsRepository
+
+    @Binds
+    abstract fun bindSettingsBackup(impl: BackupManager): SettingsBackup
 }
 
 @Module

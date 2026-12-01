@@ -21,10 +21,11 @@ class ToolExecutor @Inject constructor(
     private val policy: SandboxPolicy,
     private val pkgManager: com.create.agent.toolchains.PackageManager,
     private val buildManager: com.create.agent.toolchains.BuildManager,
+    private val pluginRegistry: com.create.agent.plugins.PluginRegistry,
     private val clock: CreateClock,
 ) {
 
-    private val tools: Map<String, Tool> = listOf<Tool>(
+    private val baseTools: Map<String, Tool> = listOf<Tool>(
         FsReadTool(),
         FsWriteTool(),
         FsListTool(),
@@ -38,6 +39,13 @@ class ToolExecutor @Inject constructor(
         PkgRollbackTool(pkgManager),
         BuildAppTool(buildManager),
     ).associateBy { it.name }
+
+    private val tools: Map<String, Tool> by lazy {
+        val plugins = runCatching {
+            pluginRegistry.tools(File(System.getProperty("create.plugins.dir", "/nonexistent")))
+        }.getOrDefault(emptyList())
+        baseTools + plugins.associateBy { it.name }
+    }
 
     fun toolNames(): List<String> = tools.keys.toList()
 

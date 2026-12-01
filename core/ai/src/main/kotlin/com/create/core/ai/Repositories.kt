@@ -102,3 +102,32 @@ interface CatalogSynchronizer {
 
     suspend fun refresh(providerId: String): AppResult<Int>
 }
+
+data class PromptEntry(
+    val id: String,
+    val title: String,
+    val body: String,
+    val category: String = "general",
+    val builtin: Boolean = false,
+    val source: String = "local",
+)
+
+/** Biblioteca de prompts y comandos "/": builtin + usuario + plugins. */
+interface PromptRepository {
+
+    suspend fun all(): List<PromptEntry>
+
+    suspend fun add(title: String, body: String, category: String, source: String = "usuario"): AppResult<PromptEntry>
+
+    suspend fun delete(id: String): AppResult<Unit>
+}
+
+data class AppUpdateInfo(val versionName: String, val versionCode: Int, val sha256: String)
+
+/** Actualizaciones de la app con índice firmado Ed25519. */
+interface AppUpdatesRepository {
+
+    suspend fun check(): AppResult<AppUpdateInfo>
+
+    suspend fun download(info: AppUpdateInfo): AppResult<String>
+}

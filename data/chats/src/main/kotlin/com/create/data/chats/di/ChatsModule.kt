@@ -1,10 +1,12 @@
 package com.create.data.chats.di
 
 import android.content.Context
+import com.create.core.ai.PromptRepository
 import com.create.core.chat.ArtifactRepository
 import com.create.core.chat.ChatRepository
 import com.create.core.chat.TranscriptRepository
 import com.create.data.chats.JsonlArtifactRepository
+import com.create.data.chats.JsonlPromptRepository
 import com.create.data.chats.JsonlTranscriptRepository
 import com.create.data.chats.RoomChatRepository
 import dagger.Binds
@@ -28,6 +30,9 @@ abstract class ChatsBindsModule {
 
     @Binds
     abstract fun bindArtifactRepository(impl: JsonlArtifactRepository): ArtifactRepository
+
+    @Binds
+    abstract fun bindPromptRepository(impl: JsonlPromptRepository): PromptRepository
 }
 
 @Module

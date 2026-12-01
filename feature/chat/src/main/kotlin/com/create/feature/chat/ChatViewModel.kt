@@ -11,6 +11,7 @@ import com.create.core.ai.UsageRepository
 import com.create.core.chat.Artifact
 import com.create.core.chat.ArtifactKind
 import com.create.core.chat.ArtifactRepository
+import com.create.core.ai.PromptRepository
 import com.create.core.chat.AgentGateway
 import com.create.core.chat.ChatRepository
 import com.create.core.chat.ProjectRepository
@@ -42,6 +43,7 @@ class ChatViewModel @Inject constructor(
     private val transcript: TranscriptRepository,
     private val artifacts: ArtifactRepository,
     private val projects: ProjectRepository,
+    private val prompts: PromptRepository,
     private val runner: AgentGateway,
     private val providers: ProviderKeyRepository,
     private val catalog: ModelCatalogRepository,
@@ -66,6 +68,7 @@ class ChatViewModel @Inject constructor(
         val attachments: List<String> = emptyList(),
         val projectInstructions: String? = null,
         val agentDead: Boolean = false,
+        val prompts: List<com.create.core.ai.PromptEntry> = emptyList(),
     ) {
 
         fun modelLabel(defaultLabel: String): String {
@@ -115,6 +118,9 @@ class ChatViewModel @Inject constructor(
             runner.connectionState.collect { connection ->
                 _state.update { it.copy(agentDead = connection == com.create.core.chat.AgentConnectionState.DEAD) }
             }
+        }
+        viewModelScope.launch {
+            runCatching { prompts.all() }.onSuccess { list -> _state.update { it.copy(prompts = list) } }
         }
         viewModelScope.launch { refreshModels() }
     }

@@ -39,10 +39,19 @@ class MainViewModel @Inject constructor(
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
+    private var healthyReported = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
+            // Primer frame estable: el arranque cuenta como sano (modo seguro se desactiva).
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                if (!healthyReported) {
+                    healthyReported = true
+                    (application as com.create.app.CreateApplication).onStartupHealthy()
+                }
+            }
             val viewModel: MainViewModel = hiltViewModel()
             val settings by viewModel.settings.collectAsStateWithLifecycle()
 

@@ -12,4 +12,12 @@ object ExecutionPolicy {
 
     @Volatile
     var autoUpdateToolchains: Boolean = false
+
+    /** Modo seguro tras 2 arranques fallidos: funcionalidad reducida, sin red del agente. */
+    @Volatile
+    var safeMode: Boolean = false
+
+    /** Kill switch del catálogo remoto: un índice inválido lo activa. */
+    @Volatile
+    var remoteCatalogBlocked: Boolean = false
 }

@@ -125,6 +125,7 @@ class ModelsViewModel @Inject constructor(
 @Composable
 fun ModelsScreen(
     onBack: () -> Unit,
+    onCompare: () -> Unit = {},
     viewModel: ModelsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -149,6 +150,7 @@ fun ModelsScreen(
                     }
                 },
                 actions = {
+                    TextButton(onClick = onCompare) { Text("Comparar") }
                     IconButton(onClick = viewModel::refresh) {
                         Icon(Icons.Filled.Sync, contentDescription = stringResource(R.string.refresh))
                     }

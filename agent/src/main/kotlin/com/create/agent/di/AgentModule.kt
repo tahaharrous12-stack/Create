@@ -89,6 +89,24 @@ object AgentProvidesModule {
         shellRunner: ShellRunner,
         keyVault: com.create.core.security.KeyVault,
     ): BuildManager = BuildManager(filesRoot, packageManager, shellRunner, keyVault)
+
+    @Provides
+    @Singleton
+    fun provideAppUpdateManager(
+        downloader: ToolchainDownloader,
+        client: OkHttpClient,
+        @ApplicationContext context: Context,
+    ): com.create.agent.updates.AppUpdateManager {
+        val versionCode = runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode.toInt()
+        }.getOrDefault(1)
+        return com.create.agent.updates.AppUpdateManager(
+            downloader = downloader,
+            client = client,
+            updatesRoot = File(context.filesDir, "updates"),
+            currentVersionCode = versionCode,
+        )
+    }
 }
 
 @Module
@@ -138,4 +156,8 @@ abstract class AgentBindsModule {
     @Binds
     @Singleton
     abstract fun bindVideoJobService(impl: DefaultVideoJobService): VideoJobService
+
+    @Binds
+    @Singleton
+    abstract fun bindAppUpdatesRepository(impl: com.create.agent.updates.AppUpdateManager): com.create.core.ai.AppUpdatesRepository
 }

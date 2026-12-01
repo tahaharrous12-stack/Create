@@ -88,7 +88,13 @@ fun CreateNavHost(modifier: Modifier = Modifier) {
             ProvidersScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS_MODELS) {
-            ModelsScreen(onBack = { navController.popBackStack() })
+            com.create.feature.settings.ModelsScreen(
+                onBack = { navController.popBackStack() },
+                onCompare = { navController.navigate("compare") },
+            )
+        }
+        composable("compare") {
+            com.create.feature.chat.CompareScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS_PERSONALIZATION) {
             PersonalizationScreen(onBack = { navController.popBackStack() })

@@ -140,6 +140,7 @@ class AutoCodeEngineTest {
                 shellRunner = ShellRunner(SandboxPolicy(scriptTimeoutMillis = 1_000)),
                 okHttpClient = okhttp3.OkHttpClient(),
                 policy = SandboxPolicy(),
+                pluginRegistry = com.create.agent.plugins.PluginRegistry(okhttp3.OkHttpClient()),
                 clock = SeqClock(),
             ),
             providers = FakeProviderRepository(
@@ -276,6 +277,7 @@ class AutoCodeEngineTest {
                 shellRunner = ShellRunner(SandboxPolicy(scriptTimeoutMillis = 1_000)),
                 okHttpClient = okhttp3.OkHttpClient(),
                 policy = SandboxPolicy(),
+                pluginRegistry = com.create.agent.plugins.PluginRegistry(okhttp3.OkHttpClient()),
                 clock = SeqClock(),
             ),
             providers = FakeProviderRepository(

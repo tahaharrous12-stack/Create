@@ -1,5 +1,11 @@
 package com.create.feature.chat
 
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -66,6 +72,35 @@ fun ChatScreen(
     var editingMessage by remember { mutableStateOf<Message?>(null) }
     var editText by remember { mutableStateOf("") }
 
+    // Entrada por voz:RecognizerIntent con permiso RECORD_AUDIO en runtime.
+    val voiceActivityLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val spoken = result.data
+            ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            ?.firstOrNull()
+        if (!spoken.isNullOrBlank()) viewModel.send(spoken)
+    }
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_PROMPT, "Habla ahora")
+            }
+            runCatching { voiceActivityLauncher.launch(intent) }
+        }
+    }
+    fun launchVoice() {
+        val granted = context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            }
+            runCatching { voiceActivityLauncher.launch(intent) }
+        } else {
+            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+
     LaunchedEffect(state.messages.size, state.streamingText) {
         val last = state.messages.size - 1
         if (last >= 0) listState.animateScrollToItem(last)
@@ -95,6 +130,8 @@ fun ChatScreen(
             )
         },
     ) {
+        val context = androidx.compose.ui.platform.LocalContext.current
+
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
@@ -102,7 +139,7 @@ fun ChatScreen(
                     title = { Text(state.title.ifBlank { "Create" }) },
                     navigationIcon = {
                         IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                            Icon(Icons.Filled.Menu, contentDescription = null)
+                            Icon(Icons.Filled.Menu, contentDescription = "Menú")
                         }
                     },
                     actions = {
@@ -117,6 +154,7 @@ fun ChatScreen(
             },
             bottomBar = {
                 if (state.agentDead) {
+                    androidx.compose.material3.Surface(tonalElevation = 4.dp) {
                     androidx.compose.material3.Surface(tonalElevation = 4.dp) {
                         androidx.compose.foundation.layout.Row(
                             modifier = Modifier
@@ -138,12 +176,14 @@ fun ChatScreen(
                     modelLabel = state.modelLabel(stringResource(R.string.model_auto)),
                     attachments = state.attachments,
                     streaming = state.streaming,
+                    promptSuggestions = state.prompts.map { it.title to it.body },
                     onSend = viewModel::send,
                     onStop = viewModel::stop,
                     onSetMode = viewModel::setMode,
                     onOpenModelSelector = viewModel::openModelSelector,
                     onAddAttachment = viewModel::addAttachment,
                     onRemoveAttachment = viewModel::removeAttachment,
+                    onVoiceInput = { launchVoice() },
                 )
             },
         ) { padding ->

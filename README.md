@@ -74,5 +74,23 @@ Ejecutar antes de cada commit/push. La CI lo hace en cada push.
 | E | Agente y herramientas (fs, shell, git, web), modo Code y Auto Code, checkpoints JGit, STOP | ✔ (proceso aislado :agent con DeathRecipient incluido) |
 | F | Motores y toolchains versionados (JDK, SDK/aapt2/d8, Gradle, Godot, Lua, QuickJS, Python), pkg_update con verificación y rollback, build_app | ✔ (HTML5 compila en el dispositivo; APK/AAB requieren instalar JDK+Gradle: pipeline listo y error accionable si falta) |
 | G | Auto Image y Auto Video (jobs WorkManager) | ✔ |
-| H | Sección Apps: estados, compilación con logs, historial, firma, instalación y exportación | pendiente |
-| I | Plugins, actualizaciones firmadas Ed25519, endurecimiento, accesibilidad, documentación | pendiente |
+| H | Sección Apps: estados, compilación con logs, historial, firma, instalación y exportación | ✔ |
+| I | Plugins (prompts + MCP), actualizaciones firmadas, modo seguro, R8, accesibilidad, docs | ✔ |
+
+**Estado: TODOS los bloques A–I entregados.** Ver `docs/ARCHITECTURE.md` y `docs/SECURITY.md`.
+
+## Verificación completa (CI/PC)
+
+```bash
+gradle checkModuleGraph
+gradle :core:common:test :core:model:test :core:ai:test :core:security:test :core:chat:test
+gradle :data:db:test :data:providers:test :data:settings:test :data:chats:test :data:files:test
+gradle :sandbox:test :agent:test :app:testFullDebugUnitTest
+gradle :app:assembleFullDebug :app:assemblePlayDebug
+```
+
+## Limitaciones conocidas (honestas)
+
+- Los builds APK/AAB reales en el teléfono requieren instalar JDK+Gradle (pipeline listo; error accionable si faltan). El build HTML5 es 100% local.
+- Los releases de toolchains deben publicar su índice firmado con la clave Ed25519 del proyecto (`SignedIndex.trustedPublicKeyBase64` placeholder → en dev solo funciona el catálogo builtin).
+- La prueba "matar :agent en runtime" requiere dispositivo: la lógica está cubierta por unidades y el enlace degrada con gracia.
