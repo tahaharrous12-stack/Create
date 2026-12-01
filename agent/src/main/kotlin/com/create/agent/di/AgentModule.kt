@@ -1,6 +1,8 @@
 package com.create.agent.di
 
 import com.create.agent.net.DefaultLlmPortResolver
+import com.create.agent.sync.CatalogSyncer
+import com.create.core.ai.CatalogSynchronizer
 import com.create.core.ai.LlmPortResolver
 import com.create.core.ai.ModelListResolver
 import dagger.Binds
@@ -35,4 +37,8 @@ abstract class AgentBindsModule {
     @Binds
     @Singleton
     abstract fun bindModelListResolver(impl: DefaultLlmPortResolver): ModelListResolver
+
+    @Binds
+    @Singleton
+    abstract fun bindCatalogSynchronizer(impl: CatalogSyncer): CatalogSynchronizer
 }

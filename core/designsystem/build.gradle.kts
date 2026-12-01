@@ -13,5 +13,7 @@ dependencies {
     api(libs.androidx.compose.ui)
     api(libs.androidx.compose.ui.graphics)
 
+    implementation(project(":core:common"))
+
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

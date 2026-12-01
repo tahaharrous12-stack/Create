@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_copy">Copiar</string>
+    <string name="ui_tool_in_use">Herramienta en uso: %1$s</string>
+    <string name="ui_code">código</string>
+</resources>

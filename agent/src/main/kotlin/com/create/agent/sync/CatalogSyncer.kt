@@ -1,5 +1,6 @@
 package com.create.agent.sync
 
+import com.create.core.ai.CatalogSynchronizer
 import com.create.core.ai.KeyStatus
 import com.create.core.ai.ModelCatalogRepository
 import com.create.core.ai.ModelListResolver
@@ -17,7 +18,7 @@ class CatalogSyncer @Inject constructor(
     private val listResolver: ModelListResolver,
     private val providers: ProviderKeyRepository,
     private val catalog: ModelCatalogRepository,
-) {
+) : CatalogSynchronizer {
 
     suspend fun refresh(providerId: String): AppResult<Int> {
         val provider = providers.providers().firstOrNull { it.id == providerId }

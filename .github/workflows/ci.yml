@@ -36,7 +36,8 @@ jobs:
       - name: Pruebas unitarias
         run: >
           gradle :core:common:test :core:model:test :core:ai:test :core:security:test
-          :data:db:test :data:providers:test :agent:test :app:testFullDebugUnitTest --stacktrace
+          :data:db:test :data:providers:test :data:settings:test :data:chats:test
+          :agent:test :app:testFullDebugUnitTest --stacktrace
 
       - name: Ensamblar flavors full y play
         run: gradle :app:assembleFullDebug :app:assemblePlayDebug --stacktrace

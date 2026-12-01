@@ -7,18 +7,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
-
-/**
- * Modo de tema elegido en Ajustes → Personalización (bloque C).
- * SYSTEM sigue al sistema; DYNAMIC_* usa Material You en Android 12+.
- */
-enum class ThemeMode {
-    LIGHT,
-    DARK,
-    DYNAMIC_LIGHT,
-    DYNAMIC_DARK,
-    SYSTEM,
-}
+import com.create.core.common.settings.ThemeMode
 
 @Composable
 fun CreateTheme(

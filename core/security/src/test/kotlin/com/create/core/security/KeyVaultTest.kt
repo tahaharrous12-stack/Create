@@ -28,7 +28,7 @@ class KeyVaultTest {
     @Test
     fun `cifrar y descifrar recuperan el secreto`() {
         val vault = newVault()
-        val secret = "nvapi-REAL-NO-ES-ESTA-CLAVE-1234567890"
+        val secret = "nvapi-TEST-NO-ES-UNA-CLAVE-0000000000"
         val sealed = vault.encryptSecret(secret)
         val decrypted = vault.decryptSecret(sealed.ivB64, sealed.ciphertextB64).getOrNull()
         assertEquals(secret, decrypted)
@@ -37,7 +37,7 @@ class KeyVaultTest {
     @Test
     fun `nada en claro toca disco`() {
         val vault = newVault()
-        val secret = "nvapi-REAL-NO-ES-ESTA-CLAVE-1234567890"
+        val secret = "nvapi-TEST-NO-ES-UNA-CLAVE-0000000000"
         val sealed = vault.encryptSecret(secret)
 
         // Recorrer todos los archivos del almacén: el secreto no puede aparecer.
@@ -66,7 +66,7 @@ class KeyVaultTest {
     @Test
     fun `fingerprint estable y no revela el secreto`() {
         val vault = newVault()
-        val secret = "nvapi-fingerprint-test-0000000000"
+        val secret = "nvapi-TEST-fingerprint-000000000000"
         val fp = vault.fingerprint(secret)
         assertEquals(16, fp.length)
         assertEquals(fp, vault.fingerprint(secret))

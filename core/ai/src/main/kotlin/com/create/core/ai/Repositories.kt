@@ -96,3 +96,9 @@ interface HealthRepository {
 
     suspend fun snapshot(): List<ProviderHealth>
 }
+
+/** Sincroniza el catálogo desde el proveedor; implementación HTTP en :agent. */
+interface CatalogSynchronizer {
+
+    suspend fun refresh(providerId: String): AppResult<Int>
+}

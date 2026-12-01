@@ -13,7 +13,7 @@ class GcmCryptoTest {
     @Test
     fun `cifrado y descifrado hacen ida y vuelta`() {
         val key = newKey()
-        val secret = "nvapi-clave-secreta-de-prueba-123456"
+        val secret = "nvapi-TEST-clave-de-prueba-1234567890"
         val sealed = GcmCrypto.encrypt(key, secret.toByteArray(Charsets.UTF_8))
         val decrypted = String(GcmCrypto.decrypt(key, sealed.iv, sealed.ciphertext), Charsets.UTF_8)
         assertEquals(secret, decrypted)

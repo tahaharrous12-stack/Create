@@ -36,6 +36,14 @@ include(":core:security")
 include(":data:providers")
 include(":agent")
 
+// Bloque C (UI estilo Claude, chat, ajustes, uso y salud)
+include(":core:ui")
+include(":core:chat")
+include(":data:settings")
+include(":data:chats")
+include(":feature:chat")
+include(":feature:settings")
+
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)
 //  C: :feature:chat, :feature:settings, :feature:health

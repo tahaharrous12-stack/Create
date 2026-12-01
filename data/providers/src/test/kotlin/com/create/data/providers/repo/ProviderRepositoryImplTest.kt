@@ -50,7 +50,7 @@ class ProviderRepositoryImplTest {
     @Test
     fun `la clave se guarda cifrada y nunca en claro en la base de datos`() = runTest {
         repository.ensureNvidiaPreset()
-        val secret = "nvapi-CLAVE-REAL-SIMULADA-0000000000"
+        val secret = "nvapi-TEST-SIMULADA-0000000000000000"
         val key = repository.addKey("nvidia", "principal", secret).getOrNull()
         assertNotNull(key)
 
@@ -64,7 +64,7 @@ class ProviderRepositoryImplTest {
     @Test
     fun `clave duplicada se rechaza por fingerprint`() = runTest {
         repository.ensureNvidiaPreset()
-        val secret = "nvapi-DUPLICADA-0000000000"
+        val secret = "nvapi-TEST-DUPLICADA-00000000000000"
         repository.addKey("nvidia", "a", secret)
         val second = repository.addKey("nvidia", "b", secret)
         assertTrue(second is AppResult.Failure)
@@ -74,7 +74,7 @@ class ProviderRepositoryImplTest {
     @Test
     fun `clave de NVIDIA sin prefijo nvapi se rechaza`() = runTest {
         repository.ensureNvidiaPreset()
-        val result = repository.addKey("nvidia", "mala", "sk-no-es-nvapi-0000000000")
+        val result = repository.addKey("nvidia", "mala", "sk-EXAMPLE-no-es-nvapi-0000")
         assertTrue(result is AppResult.Failure)
         assertTrue((result as AppResult.Failure).error.messageText.contains("nvapi-"))
     }
