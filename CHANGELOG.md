@@ -1,0 +1,34 @@
+# Changelog
+
+## v1.0.0 — 2026-12-01
+
+Primera versión completa de Create, estudio de IA para Android (MIT).
+
+### Chat e IA
+- Chat estilo Claude: streaming con markdown y bloques de código copiables, regenerar/editar/ramificar mensajes, comandos "/" con biblioteca de prompts, entrada por voz.
+- Router "mejor primero" con failover (mejor modelo × clave sana → siguiente clave → siguiente modelo → siguiente proveedor), solo antes del primer token.
+- Circuit breaker por clave y proveedor con Retry-After/backoff con jitter; presupuesto diario con aviso al 80% y corte al 100%; ledger de uso y panel de Salud.
+- Preset NVIDIA (base_url `integrate.api.nvidia.com/v1`, claves `nvapi-`, catálogo dinámico `/v1/models`, ranking editable).
+- Claves cifradas AES-GCM con DEK envuelta por AndroidKeyStore; nada en claro en disco ni en logs.
+
+### Módulos y procesos
+- Procesos aislados `:agent` (red de IA) y `:game` (WebView de juegos) con DeathRecipient y reanudación; degradación local si el enlace cae.
+- Dependencias unidireccionales verificadas por `checkModuleGraph` (feature → core, sin features cruzados).
+- Transcripciones JSONL append-only, escrituras atómicas, migraciones Room versionadas.
+
+### Creación
+- Modo CODE (chat con archivo por proyecto) y AUTO CODE autónomo: límites (30 pasos, 500k tokens, 15 min, coste), detección de bucles, STOP, aprobaciones EXEC/NETWORK y checkpoints JGit con revertir paso/sesión.
+- Herramientas del agente: fs/grep/glob confinadas, shell en sandbox con denylist y timeout de 5 s, web con allowlist anti prompt-injection, git, `build_app`.
+- Proyectos con SAF persistible, mirror privado por hash con conflictos, editor con diff LCS.
+- Auto Image (mejor modelo de imagen, galería, variaciones, mejora de prompt) y Auto Video (jobs WorkManager con notificación y descarga).
+- Sección Apps: tarjetas con estado, abrir en :game, compilar (HTML5 local; APK/AAB con toolchain), historial de builds con sha256, instalar APK, exportar y revertir.
+- Toolchains versionadas con índice firmado Ed25519, sha256, intercambio atómico, prueba de humo y rollback automático.
+
+### Plataforma
+- Tema claro/oscuro/dinámico, idiomas es/en, tamaño de fuente, instrucciones globales.
+- Backup cifrado con passphrase (PBKDF2+AES-GCM); modo seguro tras 2 arranques fallidos.
+- Plugins declarativos (prompts + herramientas MCP remotas); actualizaciones de la app con índice firmado Ed25519.
+- Flavors `full`/`play`; minSdk 26, target 35; R8 activado; sin `MANAGE_EXTERNAL_STORAGE`.
+
+### SHA256
+Publicado junto a los APK en cada GitHub Release (`SHA256SUMS.txt`).

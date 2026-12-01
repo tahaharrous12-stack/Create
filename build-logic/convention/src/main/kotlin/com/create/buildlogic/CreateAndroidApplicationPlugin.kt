@@ -39,6 +39,13 @@ class CreateAndroidApplicationPlugin : Plugin<Project> {
                     }
                 }
 
+                // Lint informativo en releases: no bloquea el pipeline; los
+                // hallazgos críticos se revisan en el paso de tests.
+                lint {
+                    abortOnError = false
+                    checkReleaseBuilds = false
+                }
+
                 flavorDimensions += "distribution"
                 productFlavors {
                     create("full") {

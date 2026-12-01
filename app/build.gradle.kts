@@ -1,8 +1,26 @@
+import java.io.File
+
 plugins {
     id("create.android.application")
     id("create.android.compose")
     id("create.hilt")
 }
+
+// ── Firma release (paso 3) ────────────────────────────────────────────────────
+// Los datos NUNCA viven en el repo: se leen de variables de entorno (CI) o de
+// gradle.properties LOCAL (no versionado; ~/.gradle/gradle.properties).
+//   env: KEYSTORE_PATH, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD
+//   o:   create.release.keystorePath / .keystorePassword / .keyAlias / .keyPassword
+// Sin keystore configurado, release firma con la clave de debug para poder
+// probar; para publicar es OBLIGATORIO usar el keystore real.
+val releaseKeystorePath: String? = System.getenv("KEYSTORE_PATH")
+    ?: (findProperty("create.release.keystorePath") as String?)
+val releaseKeystorePassword: String? = System.getenv("KEYSTORE_PASSWORD")
+    ?: (findProperty("create.release.keystorePassword") as String?)
+val releaseKeyAlias: String? = System.getenv("KEY_ALIAS")
+    ?: (findProperty("create.release.keyAlias") as String?)
+val releaseKeyPassword: String? = System.getenv("KEY_PASSWORD")
+    ?: (findProperty("create.release.keyPassword") as String?)
 
 android {
     namespace = "com.create.app"
@@ -15,10 +33,32 @@ android {
         versionName = findProperty("create.versionName")?.toString() ?: "1.0.0"
     }
 
+    signingConfigs {
+        if (!releaseKeystorePath.isNullOrBlank() && File(releaseKeystorePath).exists()) {
+            create("release") {
+                storeFile = File(releaseKeystorePath)
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                enableV1Signing = true
+                enableV2Signing = true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = if (signingConfigs.findByName("release") != null) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug") // fallback de prueba; NO publicar así
+            }
+        }
+    }
+
     // ABIs: el APK universal cubre todos los dispositivos; los splits preparan el
     // terreno para librerías nativas futuras (Chaquopy/Godot). Hoy no hay .so en
-    // el proyecto, así que los tres APK son equivalentes en contenido y tamaño;
-    // en cuanto se añadan .so, el split evita arrastrar ABIs innecesarias.
+    // el proyecto, así que los tres APK son equivalentes en contenido y tamaño.
     splits {
         abi {
             isEnable = true
