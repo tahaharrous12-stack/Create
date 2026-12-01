@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autoimage_title">Auto Image</string>
+    <string name="autoimage_prompt">Describe la imagen a generar…</string>
+    <string name="autoimage_generate">Generar</string>
+    <string name="autoimage_enhance">Mejorar prompt con la IA</string>
+    <string name="autoimage_variations">Generar variaciones</string>
+    <string name="autoimage_gallery">Galería</string>
+    <string name="autoimage_no_support">Ningún proveedor disponible ofrece generación de imágenes. Añade uno con modelos de imagen en Ajustes.</string>
+    <string name="autoimage_running">Generando con el mejor modelo de imagen…</string>
+    <string name="autoimage_error">No se pudo generar: %1$s</string>
+    <string name="back">Atrás</string>
+    <string name="cancel">Cancelar</string>
+</resources>

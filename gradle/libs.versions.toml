@@ -15,6 +15,7 @@ navigationCompose = "2.8.5"
 datastore = "1.1.1"
 work = "2.10.0"
 okhttp = "4.12.0"
+coil = "2.7.0"
 jgit = "6.10.0.202406032904-r"
 eddsa = "0.3.0"
 coil = "2.7.0"
@@ -59,6 +60,8 @@ androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
 androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version = "1.2.0" }
+androidx-hilt-work = { module = "androidx.hilt:hilt-work", version = "1.2.0" }
+androidx-hilt-compiler = { module = "androidx.hilt:hilt-compiler", version = "1.2.0" }
 
 # Room
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
@@ -76,6 +79,9 @@ jgit = { module = "org.eclipse.jgit:org.eclipse.jgit", version.ref = "jgit" }
 
 # Ed25519 (bloque F: índice de toolchains firmado)
 eddsa = { module = "net.i2p.crypto:eddsa", version.ref = "eddsa" }
+
+# Imágenes (bloque G: galería)
+coil = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
 
 # Tests
 junit4 = { module = "junit:junit", version.ref = "junit4" }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autovideo_title">Auto Video</string>
+    <string name="autovideo_prompt">Describe el vídeo a generar…</string>
+    <string name="autovideo_create">Crear job</string>
+    <string name="autovideo_no_support">Ningún proveedor disponible ofrece generación de vídeo. Añade uno con modelos de vídeo en Ajustes.</string>
+    <string name="autovideo_jobs">Jobs</string>
+    <string name="autovideo_refresh">Actualizar</string>
+    <string name="autovideo_download">Descargar</string>
+    <string name="autovideo_downloaded">Descargado en %1$s</string>
+    <string name="autovideo_error">Error: %1$s</string>
+    <string name="autovideo_scheduled">Job creado; consulta en segundo plano activada.</string>
+    <string name="back">Atrás</string>
+</resources>

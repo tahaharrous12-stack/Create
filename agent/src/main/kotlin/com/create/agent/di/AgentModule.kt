@@ -2,6 +2,13 @@ package com.create.agent.di
 
 import com.create.agent.auto.AutoCodeEngine
 import com.create.agent.gateway.DefaultAgentGateway
+import com.create.agent.media.DefaultImageGenerationService
+import com.create.agent.media.DefaultVideoJobService
+import com.create.agent.media.MediaPortResolvers
+import com.create.core.ai.ImageGenerationService
+import com.create.core.ai.ImagePortResolver
+import com.create.core.ai.VideoJobService
+import com.create.core.ai.VideoPortResolver
 import com.create.agent.net.DefaultLlmPortResolver
 import com.create.agent.sync.CatalogSyncer
 import com.create.agent.toolchains.OkHttpToolchainDownloader
@@ -115,4 +122,20 @@ abstract class AgentBindsModule {
     @Binds
     @Singleton
     abstract fun bindToolchainsRepository(impl: ToolchainsRepositoryImpl): ToolchainsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindImagePortResolver(impl: MediaPortResolvers): ImagePortResolver
+
+    @Binds
+    @Singleton
+    abstract fun bindVideoPortResolver(impl: MediaPortResolvers): VideoPortResolver
+
+    @Binds
+    @Singleton
+    abstract fun bindImageGenerationService(impl: DefaultImageGenerationService): ImageGenerationService
+
+    @Binds
+    @Singleton
+    abstract fun bindVideoJobService(impl: DefaultVideoJobService): VideoJobService
 }

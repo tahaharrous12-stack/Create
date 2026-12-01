@@ -125,10 +125,16 @@ fun CreateNavHost(modifier: Modifier = Modifier) {
             com.create.feature.code.AutoCodeScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.AUTO_IMAGE) {
-            PlaceholderScreen(title = stringResource(R.string.nav_auto_image), subtitle = stringResource(R.string.placeholder_block_g))
+            com.create.feature.autoimage.AutoImageScreen(
+                projectId = null,
+                onBack = { navController.popBackStack() },
+            )
         }
         composable(Routes.AUTO_VIDEO) {
-            PlaceholderScreen(title = stringResource(R.string.nav_auto_video), subtitle = stringResource(R.string.placeholder_block_g))
+            com.create.feature.autovideo.AutoVideoScreen(
+                projectId = null,
+                onBack = { navController.popBackStack() },
+            )
         }
     }
 }

@@ -1,6 +1,8 @@
 package com.create.app
 
 import android.app.Application
+import androidx.hilt.work.HiltWorkerFactory
+import androidx.work.Configuration
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.common.coroutines.ApplicationScope
 import dagger.hilt.android.HiltAndroidApp
@@ -14,9 +16,11 @@ import kotlinx.coroutines.launch
  * declaran aquí en los bloques E y F.
  */
 @HiltAndroidApp
-class CreateApplication : Application() {
+class CreateApplication : Application(), Configuration.Provider {
 
     @Inject lateinit var providers: ProviderKeyRepository
+
+    @Inject lateinit var hiltWorkerFactory: HiltWorkerFactory
 
     @Inject
     @ApplicationScope
@@ -29,4 +33,9 @@ class CreateApplication : Application() {
             providers.ensureNvidiaPreset()
         }
     }
+
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setWorkerFactory(hiltWorkerFactory)
+            .build()
 }

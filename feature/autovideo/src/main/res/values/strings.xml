@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autovideo_title">Auto Video</string>
+    <string name="autovideo_prompt">Describe the video to generate…</string>
+    <string name="autovideo_create">Create job</string>
+    <string name="autovideo_no_support">No available provider offers video generation. Add a provider with video models in Settings.</string>
+    <string name="autovideo_jobs">Jobs</string>
+    <string name="autovideo_refresh">Refresh</string>
+    <string name="autovideo_download">Download</string>
+    <string name="autovideo_downloaded">Downloaded to %1$s</string>
+    <string name="autovideo_error">Error: %1$s</string>
+    <string name="autovideo_scheduled">Job created; polling in background.</string>
+    <string name="back">Back</string>
+</resources>

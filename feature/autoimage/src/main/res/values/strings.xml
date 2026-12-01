@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autoimage_title">Auto Image</string>
+    <string name="autoimage_prompt">Describe the image to generate…</string>
+    <string name="autoimage_generate">Generate</string>
+    <string name="autoimage_enhance">Improve prompt with AI</string>
+    <string name="autoimage_variations">Generate variations</string>
+    <string name="autoimage_gallery">Gallery</string>
+    <string name="autoimage_no_support">No available provider offers image generation. Add a provider with image models in Settings.</string>
+    <string name="autoimage_running">Generating with the best image model…</string>
+    <string name="autoimage_error">Could not generate: %1$s</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+</resources>

@@ -52,6 +52,10 @@ include(":feature:projects")
 include(":sandbox")
 include(":feature:code")
 
+// Bloque G (Auto Image y Auto Video)
+include(":feature:autoimage")
+include(":feature:autovideo")
+
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)
 //  C: :feature:chat, :feature:settings, :feature:health
