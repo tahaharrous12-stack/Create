@@ -8,6 +8,7 @@ import com.create.core.common.result.CreateError
 import com.create.core.model.Provider
 import com.create.core.model.ProviderType
 import javax.inject.Inject
+import okhttp3.OkHttpClient
 import javax.inject.Singleton
 
 /**

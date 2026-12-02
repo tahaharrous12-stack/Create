@@ -9,6 +9,7 @@ import com.create.core.common.settings.SettingsRepository
 import com.create.core.common.result.getOrNull
 import com.create.core.common.result.getOrThrow
 import java.security.SecureRandom
+import java.util.Base64
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.SecretKeySpec
 import javax.inject.Inject
@@ -141,5 +142,4 @@ class BackupManager @Inject constructor(
         return SecretKeySpec(factory.generateSecret(spec).encoded, "AES")
     }
 
-    private val Base64 = java.util.Base64
 }
