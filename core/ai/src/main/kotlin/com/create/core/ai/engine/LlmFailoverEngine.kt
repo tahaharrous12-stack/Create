@@ -12,10 +12,12 @@ import com.create.core.ai.LlmRequest
 import com.create.core.ai.ModelCatalogRepository
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.ai.UsageRepository
+import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import com.create.core.common.time.CreateClock
 import com.create.core.model.Modality
 import javax.inject.Inject
+import kotlin.Result.getOrNull
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -80,7 +82,7 @@ class LlmFailoverEngine @Inject constructor(
         for (attempt in attempts) {
             if (breaker.isOpen("provider:${attempt.providerId}")) continue
 
-            val secret = providers.decryptKey(attempt.keyId).getOrNull() ?: continue
+            val secret = (providers.decryptKey(attempt.keyId) as AppResult<String>).getOrNull() ?: continue
             val port = try {
                 portResolver.port(providerOf(attempt, providerList))
             } catch (error: CreateError) {
@@ -122,13 +124,13 @@ class LlmFailoverEngine @Inject constructor(
             providers.markKeyResult(attempt.keyId, null)
 
             val finished = completed ?: LlmEvent.Completed(null, null)
-            val newState = usage.recordUsage(
+            val newState = (usage.recordUsage(
                 chatId = chatId,
                 providerId = attempt.providerId,
                 modelId = attempt.modelId,
                 inputTokens = finished.inputTokens,
                 outputTokens = finished.outputTokens,
-            ).getOrNull()
+            ) as AppResult<BudgetState>).getOrNull()
             if (newState != null && BudgetPolicy.evaluate(newState) is BudgetDecision.Warning &&
                 BudgetPolicy.evaluate(previousBudget) is BudgetDecision.Allowed
             ) {
