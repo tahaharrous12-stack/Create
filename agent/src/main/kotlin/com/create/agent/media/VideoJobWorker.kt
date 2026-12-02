@@ -23,7 +23,7 @@ import kotlinx.coroutines.delay
  */
 @HiltWorker
 class VideoJobWorker @AssistedInject constructor(
-    @Assisted @dagger.hilt.android.qualifiers.ApplicationContext appContext: Context,
+    @Assisted appContext: Context,
     @Assisted params: WorkerParameters,
     private val videoJobService: VideoJobService,
 ) : CoroutineWorker(appContext, params) {
