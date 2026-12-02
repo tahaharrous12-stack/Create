@@ -49,7 +49,7 @@ object FailoverPlanner {
                 .sortedBy { it.rank }
                 .toMutableList()
             if (preferredModelId != null) {
-                val index = models.indexOfFirst { it.modelId == preferredModelId }
+                val index = models.indexOfFirst { it.id == preferredModelId }
                 if (index > 0) models.add(0, models.removeAt(index))
             }
 
@@ -65,7 +65,7 @@ object FailoverPlanner {
                             providerType = provider.type,
                             baseUrl = provider.baseUrl,
                             keyId = key.keyId,
-                            modelId = model.modelId,
+                            modelId = model.id,
                         ),
                     )
                 }

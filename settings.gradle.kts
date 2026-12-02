@@ -60,6 +60,10 @@ include(":feature:autovideo")
 include(":game")
 include(":feature:apps")
 
+// Bloque H (sistema de compilación de APKs): pipeline JVM + plantillas
+include(":core:apkbuild")
+include(":shells:webview")
+
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)
 //  C: :feature:chat, :feature:settings, :feature:health

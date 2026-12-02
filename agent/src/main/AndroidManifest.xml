@@ -6,9 +6,11 @@
       Un fallo nativo solo mata :agent; la UI detecta la muerte con
       DeathRecipient y ofrece reanudar.
     -->
-    <service
-        android:name="com.create.agent.service.AgentService"
-        android:process=":agent"
-        android:exported="false" />
+    <application>
+        <service
+            android:name="com.create.agent.service.AgentService"
+            android:process=":agent"
+            android:exported="false" />
+    </application>
 
 </manifest>

@@ -5,10 +5,12 @@
       Proceso :game: abre apps y juegos HTML5 en una WebView aislada.
       Un fallo del render no tumba la UI (onRenderProcessGone controlado).
     -->
-    <activity
-        android:name="com.create.game.GameActivity"
-        android:process=":game"
-        android:exported="false"
-        android:configChanges="orientation|screenSize|keyboardHidden" />
+    <application>
+        <activity
+            android:name="com.create.game.GameActivity"
+            android:process=":game"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+    </application>
 
 </manifest>
