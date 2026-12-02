@@ -41,7 +41,7 @@ sealed class CreateError(
         CreateError(messageText = "Error de red", cause = cause)
 
     /** Contenido bloqueado por filtros del proveedor. */
-    data class Filter(val category: String? = null, val detail: String? = null) :
+    data class Filter(val filterCategory: String? = null, val detail: String? = null) :
         CreateError(messageText = detail?.let { "Contenido filtrado: $it" } ?: "Contenido filtrado por el proveedor")
 
     /** Petición malformada o error local no clasificable. */
