@@ -9,7 +9,7 @@ import com.create.core.model.UsageEntry
 import com.create.data.db.dao.ModelDao
 import com.create.data.db.dao.UsageDao
 import com.create.data.db.entity.UsageLedgerEntity
-import com.create.data.db.entity.asExternalModel
+import com.create.data.db.asExternalModel
 import com.create.data.providers.store.BudgetStore
 import java.time.Instant
 import java.time.ZoneId

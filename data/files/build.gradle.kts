@@ -15,8 +15,8 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
-    // Hilt annotations need to be on KSP processor classpath
-    ksp(libs.hilt.android)
+    // Hilt KSP processor needs the compiler on its classpath
+    ksp(libs.hilt.compiler)
 
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)

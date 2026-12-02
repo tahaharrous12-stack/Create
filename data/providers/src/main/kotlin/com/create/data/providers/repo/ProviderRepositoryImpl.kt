@@ -5,6 +5,7 @@ import com.create.core.ai.ProviderKeyRepository
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import com.create.core.common.result.runAppResult
+import kotlin.Result.getOrThrow
 import com.create.core.common.time.CreateClock
 import com.create.core.model.KeyHealth
 import com.create.core.model.KeyStatus
@@ -17,7 +18,7 @@ import com.create.data.db.dao.ProviderDao
 import com.create.data.db.entity.ApiKeyEntity
 import com.create.data.db.entity.ModelEntity
 import com.create.data.db.entity.ProviderEntity
-import com.create.data.db.entity.asKeyHealth
+import com.create.data.db.asKeyHealth
 import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow

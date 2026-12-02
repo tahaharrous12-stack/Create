@@ -6,8 +6,8 @@ import com.create.core.ai.ProviderHealth
 import com.create.data.db.dao.ApiKeyDao
 import com.create.data.db.dao.ModelDao
 import com.create.data.db.dao.ProviderDao
-import com.create.data.db.entity.asExternalModel
-import com.create.data.db.entity.asKeyHealth
+import com.create.data.db.asExternalModel
+import com.create.data.db.asKeyHealth
 import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 

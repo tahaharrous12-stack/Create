@@ -11,7 +11,7 @@ import com.create.core.model.ModelInfo
 import com.create.data.db.dao.ModelDao
 import com.create.data.db.dao.ProviderDao
 import com.create.data.db.entity.ModelEntity
-import com.create.data.db.entity.asExternalModel
+import com.create.data.db.asExternalModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
