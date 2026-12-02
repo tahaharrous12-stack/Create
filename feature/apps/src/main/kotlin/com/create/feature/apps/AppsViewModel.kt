@@ -12,6 +12,8 @@ import com.create.core.common.result.AppResult
 import com.create.core.model.AppEntry
 import com.create.core.model.BuildTarget
 import com.create.core.model.Modality
+import com.create.core.common.result.getOrNull
+import com.create.core.common.result.getOrThrow
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.io.File
 import javax.inject.Inject

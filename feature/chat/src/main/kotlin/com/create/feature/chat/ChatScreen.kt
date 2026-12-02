@@ -154,7 +154,6 @@ fun ChatScreen(
             bottomBar = {
                 if (state.agentDead) {
                     androidx.compose.material3.Surface(tonalElevation = 4.dp) {
-                    androidx.compose.material3.Surface(tonalElevation = 4.dp) {
                         androidx.compose.foundation.layout.Row(
                             modifier = Modifier
                                 .fillMaxWidth()

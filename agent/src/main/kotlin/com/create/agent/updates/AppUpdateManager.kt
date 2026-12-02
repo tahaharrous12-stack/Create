@@ -7,6 +7,8 @@ import com.create.core.ai.AppUpdatesRepository
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import com.create.core.common.result.runAppResult
+import com.create.core.common.result.getOrNull
+import com.create.core.common.result.getOrThrow
 import java.io.File
 import javax.inject.Inject
 import kotlinx.serialization.Serializable

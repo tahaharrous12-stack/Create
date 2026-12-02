@@ -5,6 +5,7 @@ import com.create.core.common.io.JsonLines
 import com.create.core.common.time.CreateClock
 import java.io.File
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +14,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
 @Serializable
-internal data class ConflictRecord(
+data class ConflictRecord(
     val projectId: String,
     val path: String,
     val stashedAt: Long,

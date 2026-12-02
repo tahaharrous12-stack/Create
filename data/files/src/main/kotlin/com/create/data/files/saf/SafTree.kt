@@ -5,6 +5,8 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.runAppResult
+import com.create.core.common.result.getOrNull
+import com.create.core.common.result.getOrThrow
 
 data class SafEntry(
     val name: String,
