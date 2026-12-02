@@ -132,7 +132,9 @@ class LlmFailoverEngine @Inject constructor(
             if (newState != null && BudgetPolicy.evaluate(newState) is BudgetDecision.Warning &&
                 BudgetPolicy.evaluate(previousBudget) is BudgetDecision.Allowed
             ) {
-                emit(LlmEvent.BudgetWarning(newState.spentTodayUsd, newState.dailyLimitUsd ?: 0.0))
+                val spent = newState.spentTodayUsd
+                val limit = newState.dailyLimitUsd ?: 0.0
+                emit(LlmEvent.BudgetWarning(spent, limit))
             }
 
             emit(finished)
