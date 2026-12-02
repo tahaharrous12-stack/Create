@@ -41,7 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.create.core.ai.CatalogSynchronizer
 import com.create.core.ai.ModelCatalogRepository
-import com.create.core.ai.ModelInfo
+import com.create.core.model.ModelInfo
 import com.create.core.ai.ProviderKeyRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject

@@ -37,6 +37,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.create.core.chat.ChatRepository
+import com.create.core.common.result.getOrNull
 import com.create.core.model.Chat
 import com.create.core.model.ChatMode
 import com.create.feature.chat.R

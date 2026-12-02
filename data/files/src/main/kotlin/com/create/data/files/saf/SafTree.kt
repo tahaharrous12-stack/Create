@@ -90,7 +90,7 @@ object SafTree {
     fun writeText(context: Context, documentUri: Uri, content: String): AppResult<Unit> = runAppResult {
         context.contentResolver.openOutputStream(documentUri, "wt")?.use { output ->
             output.write(content.toByteArray(Charsets.UTF_8))
-            output.fd.sync()
+            output.flush()
         } ?: error("No se pudo abrir para escritura: $documentUri")
     }
 

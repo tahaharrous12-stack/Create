@@ -17,7 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.create.core.ai.ModelInfo
+import com.create.core.model.ModelInfo
 import com.create.feature.chat.R
 
 /** Selector de modelo; "Auto" = mejor modelo + salto automático (failover). */

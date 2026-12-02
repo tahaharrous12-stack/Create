@@ -10,6 +10,7 @@
     <string name="branch">Branch</string>
     <string name="delete">Delete</string>
     <string name="artifacts">Artifacts</string>
+    <string name="back">Back</string>
     <string name="new_chat">New chat</string>
     <string name="search_history">Search history…</string>
     <string name="nav_projects">Projects</string>
