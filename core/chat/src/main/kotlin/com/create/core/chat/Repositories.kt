@@ -3,6 +3,7 @@ package com.create.core.chat
 import com.create.core.common.result.AppResult
 import com.create.core.model.Chat
 import com.create.core.model.ChatMode
+import com.create.core.model.Message
 import kotlinx.coroutines.flow.Flow
 
 /** Índice de chats (metadatos en Room; contenido en JSONL). */

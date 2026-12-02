@@ -59,7 +59,7 @@ class AndroidKeystoreKeyWrapper(
             java.util.Base64.getDecoder().decode(wrapped.wrappedB64),
             "AES",
             javax.crypto.Cipher.SECRET_KEY,
-        )
+        ) as SecretKey
         return raw
     }
 
