@@ -71,3 +71,9 @@ fun <T> Result<T>.asAppResult(
     onSuccess = { AppResult.Success(it) },
     onFailure = { throwable -> AppResult.Failure(mapThrowable(throwable)) },
 )
+
+/** Lanza la excepción si es Failure; devuelve el dato si es Success. */
+fun <T> AppResult<T>.getOrThrow(): T = when (this) {
+    is AppResult.Success -> data
+    is AppResult.Failure -> throw IllegalStateException("AppResult.Failure: ${error.messageText}", error.cause)
+}
