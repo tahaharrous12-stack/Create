@@ -36,7 +36,7 @@ data class PluginPrompt(val title: String, val body: String, val category: Strin
 data class PluginMcpTool(val name: String, val description: String = "")
 
 /**
- * Plugins declarativos: JSON en filesDir/plugins/*.json.
+ * Plugins declarativos: un JSON por plugin en filesDir/plugins/.
  * - type "prompt": añade prompts a la biblioteca.
  * - type "mcp": registra herramientas MCP remotas (JSON-RPC sobre HTTP con
  *   allowlist de hosts; riesgo NETWORK → siempre piden aprobación).

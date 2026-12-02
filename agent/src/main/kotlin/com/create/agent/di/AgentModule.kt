@@ -17,7 +17,7 @@ import com.create.agent.toolchains.PackageManager
 import com.create.agent.toolchains.BuildManager
 import com.create.agent.toolchains.ToolchainDownloader
 import com.create.agent.toolchains.ToolchainsRepositoryImpl
-import com.create.core.ai.AutoCodeRunner
+import com.create.core.chat.AutoCodeRunner
 import com.create.core.ai.CatalogSynchronizer
 import com.create.core.ai.LlmPortResolver
 import com.create.core.ai.ModelListResolver

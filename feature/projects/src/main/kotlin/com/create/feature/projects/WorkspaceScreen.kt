@@ -193,8 +193,9 @@ fun WorkspaceScreen(
                 )
             } else {
                 Column(modifier = Modifier.fillMaxSize()) {
+                    val openPath = state.openPath
                     Text(
-                        text = state.openPath,
+                        text = openPath,
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                     )
