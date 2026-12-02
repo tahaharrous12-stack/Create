@@ -10,7 +10,6 @@ android {
 
 dependencies {
     implementation(project(":core:ai"))
-    implementation(project(":core:chat"))
     implementation(project(":core:common"))
     implementation(project(":core:ui"))
     implementation(project(":core:designsystem"))

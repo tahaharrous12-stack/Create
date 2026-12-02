@@ -38,7 +38,7 @@ import com.create.core.ai.LlmEvent
 import com.create.core.ai.LlmRequest
 import com.create.core.ai.engine.LlmFailoverEngine
 import com.create.core.ai.ModelCatalogRepository
-import com.create.core.model.ModelInfo
+import com.create.core.ai.ModelInfo
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.model.Modality
 import dagger.hilt.android.lifecycle.HiltViewModel

@@ -17,8 +17,9 @@ class CreateHiltPlugin : Plugin<Project> {
 
             dependencies {
                 add("implementation", libs.findLibrary("hilt-android").get())
-                // hilt-compiler (KSP processor) on ksp classpath; annotations from hilt-android
-                // come via implementation (compile classpath) which KSP can see
+                // hilt-android (annotations: @Singleton, @InstallIn, @HiltViewModel) on ksp classpath
+                // for KSP to see them; hilt-compiler is the processor
+                add("ksp", libs.findLibrary("hilt-android").get())
                 add("ksp", libs.findLibrary("hilt-compiler").get())
             }
         }

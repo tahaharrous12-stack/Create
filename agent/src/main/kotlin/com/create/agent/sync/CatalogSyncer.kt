@@ -1,14 +1,12 @@
 package com.create.agent.sync
 
 import com.create.core.ai.CatalogSynchronizer
-import com.create.core.model.KeyStatus
+import com.create.core.ai.KeyStatus
 import com.create.core.ai.ModelCatalogRepository
 import com.create.core.ai.ModelListResolver
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
-import com.create.core.common.result.getOrNull
-import com.create.core.common.result.getOrThrow
 import javax.inject.Inject
 
 /**

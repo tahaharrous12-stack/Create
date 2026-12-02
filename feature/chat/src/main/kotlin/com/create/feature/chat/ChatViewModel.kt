@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.create.core.ai.LlmEvent
 import com.create.core.ai.ModelCatalogRepository
-import com.create.core.model.ModelInfo
+import com.create.core.ai.ModelInfo
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.ai.UsageRepository
 import com.create.core.chat.Artifact

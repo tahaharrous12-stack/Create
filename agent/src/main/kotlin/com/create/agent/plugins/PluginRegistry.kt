@@ -6,8 +6,6 @@ import com.create.agent.tools.ToolRisk
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import com.create.core.common.result.runAppResult
-import com.create.core.common.result.getOrNull
-import com.create.core.common.result.getOrThrow
 import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -36,7 +34,7 @@ data class PluginPrompt(val title: String, val body: String, val category: Strin
 data class PluginMcpTool(val name: String, val description: String = "")
 
 /**
- * Plugins declarativos: un JSON por plugin en filesDir/plugins/.
+ * Plugins declarativos: JSON en filesDir/plugins/*.json.
  * - type "prompt": añade prompts a la biblioteca.
  * - type "mcp": registra herramientas MCP remotas (JSON-RPC sobre HTTP con
  *   allowlist de hosts; riesgo NETWORK → siempre piden aprobación).

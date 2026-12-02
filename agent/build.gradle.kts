@@ -1,7 +1,6 @@
 plugins {
     id("create.android.library")
     id("create.hilt")
-    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -12,7 +11,6 @@ dependencies {
     implementation(project(":core:ai"))
     implementation(project(":core:chat"))
     implementation(project(":core:common"))
-    implementation(project(":core:security"))
     implementation(project(":data:providers"))
     implementation(project(":data:db"))
     implementation(project(":data:files"))
@@ -26,7 +24,6 @@ dependencies {
     implementation(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.kotlinx.coroutines.android)
-    implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit4)
     testImplementation(libs.kotlinx.coroutines.test)

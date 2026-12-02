@@ -1,18 +1,19 @@
 package com.create.agent.auto
 
-import com.create.core.ai.ChatTurn
 import com.create.core.ai.LlmEvent
 import com.create.core.ai.engine.LlmFailoverEngine
 import com.create.core.ai.LlmRequest
-import com.create.core.ai.Role
 import com.create.core.ai.ModelCatalogRepository
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.ai.UsageRepository
+import com.create.core.chat.ApprovalRequested
 import com.create.core.chat.AutoCodeEvent
 import com.create.core.chat.AutoCodeLimits
 import com.create.core.chat.AutoCodeRunner
 import com.create.core.chat.AutoFinishReason
+import com.create.core.chat.ChatTurn
 import com.create.core.chat.ProjectFileRepository
+import com.create.core.chat.Role
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import com.create.core.common.time.CreateClock
@@ -22,8 +23,6 @@ import com.create.agent.tools.ToolCall
 import com.create.agent.tools.ToolExecutor
 import com.create.agent.tools.ToolRisk
 import com.create.data.files.mirror.ProjectMirror
-import com.create.core.common.result.getOrNull
-import com.create.core.common.result.getOrThrow
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
@@ -170,7 +169,7 @@ class AutoCodeEngine @Inject constructor(
             // Aprobación humana para EXEC/NETWORK/DESTRUCTIVE.
             val risk = riskOf(call.tool)
             if (risk != ToolRisk.SAFE && !autoApprove) {
-                emit(AutoCodeEvent.ApprovalRequested(step, call.tool, risk.name))
+                emit(ApprovalRequested(step, call.tool, risk.name))
                 val deferred = CompletableDeferred<Boolean>()
                 approvalResponse.set(deferred)
                 val approved = deferred.await()

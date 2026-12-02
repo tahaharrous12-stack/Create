@@ -5,8 +5,6 @@ import android.net.Uri
 import android.provider.DocumentsContract
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.runAppResult
-import com.create.core.common.result.getOrNull
-import com.create.core.common.result.getOrThrow
 
 data class SafEntry(
     val name: String,
@@ -90,7 +88,7 @@ object SafTree {
     fun writeText(context: Context, documentUri: Uri, content: String): AppResult<Unit> = runAppResult {
         context.contentResolver.openOutputStream(documentUri, "wt")?.use { output ->
             output.write(content.toByteArray(Charsets.UTF_8))
-            output.flush()
+            output.fd.sync()
         } ?: error("No se pudo abrir para escritura: $documentUri")
     }
 

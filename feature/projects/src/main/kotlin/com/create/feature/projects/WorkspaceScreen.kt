@@ -194,7 +194,7 @@ fun WorkspaceScreen(
             } else {
                 Column(modifier = Modifier.fillMaxSize()) {
                     Text(
-                        text = state.openPath.orEmpty(),
+                        text = state.openPath,
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
                     )

@@ -15,6 +15,12 @@ captures/
 .externalNativeBuild/
 .cxx/
 
+# Secretos: nunca se suben
+*.jks
+*.keystore
+.env
+**/secrets.properties
+
 # El wrapper se genera con `gradle wrapper`; el jar se commitea normalmente
 !gradle/wrapper/gradle-wrapper.jar
 

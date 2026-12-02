@@ -1,5 +1,6 @@
 package com.create.agent.toolchains
 
+import com.create.core.model.BuildRequest
 import com.create.core.model.BuildTarget
 import com.create.core.security.KeyVault
 import com.create.core.security.SoftwareKeyWrapper

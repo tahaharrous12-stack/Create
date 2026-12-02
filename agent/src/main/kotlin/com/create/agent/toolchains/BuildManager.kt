@@ -1,12 +1,15 @@
 package com.create.agent.toolchains
 
+import com.create.core.apkbuild.ApkBuilder
+import com.create.core.apkbuild.ApkBuildInput
+import com.create.core.apkbuild.ArtifactType
 import com.create.core.common.io.AtomicFiles
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.runAppResult
 import com.create.core.security.KeyVault
 import com.create.sandbox.ShellRunner
-import com.create.core.common.result.getOrNull
-import com.create.core.common.result.getOrThrow
+import com.create.shells.webview.ApkTemplateInjector
+import com.create.shells.webview.ApkTemplates
 import java.io.File
 import java.util.UUID
 import javax.inject.Inject
@@ -49,6 +52,8 @@ class BuildManager @Inject constructor(
     private val packageManager: PackageManager,
     private val shellRunner: ShellRunner,
     private val keyVault: KeyVault,
+    private val apkBuilder: ApkBuilder,
+    private val templateInjector: ApkTemplateInjector,
 ) {
 
     fun exportsDir(appId: String): File = File(filesRoot, "exports/$appId")
@@ -143,20 +148,101 @@ class BuildManager @Inject constructor(
         )
     }
 
-    /**
-     * Vía B (packaging JVM-only) pendiente: requiere las plantillas APK y el
-     * editor de manifiesto binario (ARSCLib) que viven en :core:apkbuild y
-     * :shells:webview. Hasta que esos módulos estén enlazados al grafo, se
-     * devuelve un error explicativo en vez de un artefacto inválido.
-     */
     private fun buildWithTemplate(request: BuildRequest, onLog: (String) -> Unit): BuildOutcome {
-        onLog("Vía B no disponible en esta compilación.")
-        return BuildOutcome(
-            ok = false,
-            artifactPath = null,
-            log = "Sin toolchain Gradle (Vía A) y Vía B aún no enlazada. " +
-                "Instala JDK + Gradle desde Motores para compilar APK/AAB.",
+        // Determinar qué plantilla usar según el tipo de proyecto
+        val isHtml5Project = File(request.workspace, "index.html").isFile()
+        val templateName = if (isHtml5Project) ApkTemplates.WEBVIEW_SHELL else ApkTemplates.SCRIPT_SHELL
+        val context = android.app.Application.getProcessName() // placeholder, we'll get context from Hilt
+        
+        // Obtener plantilla (se extrae de assets la primera vez)
+        val templateApk = try {
+            ApkTemplates.templatePath(templateName, getAppContext())
+        } catch (e: Exception) {
+            return BuildOutcome(false, null, "Plantilla $templateName no encontrada en assets/templates/: ${e.message}")
+        }
+
+        // Detectar package name desde build.gradle.kts o AndroidManifest.xml del workspace
+        val packageName = detectPackageName(request.workspace) ?: "com.create.app"
+        val versionCode = 1
+        val versionName = request.versionName
+        val appLabel = detectAppLabel(request.workspace) ?: "Create App"
+
+        val artifactType = when (request.target) {
+            com.create.core.model.BuildTarget.APK_DEBUG -> ArtifactType.APK_DEBUG
+            com.create.core.model.BuildTarget.APK_RELEASE -> ArtifactType.APK_RELEASE
+            com.create.core.model.BuildTarget.AAB -> ArtifactType.AAB
+            else -> ArtifactType.APK_DEBUG
+        }
+
+        val input = ApkTemplateInjector.InjectionInput(
+            templateApk = templateApk,
+            projectDir = request.workspace,
+            packageName = packageName,
+            versionCode = versionCode,
+            versionName = versionName,
+            appLabel = appLabel,
+            mainActivity = "com.create.shells.webview.WebViewActivity",
+            outputDir = exportsDir(request.appId),
+            artifactType = artifactType,
+            assetsDir = if (isHtml5Project) request.workspace else null,
+            signingKey = null, // usa keystore efímero autofirmado
+            signingCertChain = null,
         )
+
+        onLog("Inyectando proyecto en plantilla $templateName…")
+        val result = templateInjector.inject(input)
+        if (!result.ok) {
+            return BuildOutcome(false, null, "Vía B falló: ${result.error}")
+        }
+        onLog("APK generado (Vía B): ${File(result.artifactPath!!).name}")
+        return BuildOutcome(
+            ok = true,
+            artifactPath = result.artifactPath,
+            log = "OK (Vía B - plantilla)",
+            sha256 = result.sha256,
+            sizeBytes = result.sizeBytes,
+        )
+    }
+
+    private fun getAppContext(): android.content.Context {
+        // En un módulo Hilt, esto se inyectaría. Aquí hacemos lookup simple.
+        // TODO: inyectar ApplicationContext desde Hilt
+        return android.app.ActivityThread.currentApplication()?.applicationContext
+            ?: throw IllegalStateException("No hay Context de aplicación disponible")
+    }
+
+    private fun detectPackageName(workspace: File): String? {
+        // 1. Intentar leer de build.gradle.kts (applicationId)
+        val buildGradle = File(workspace, "build.gradle.kts")
+        if (buildGradle.isFile) {
+            val content = buildGradle.readText()
+            val regex = """applicationId\s*[=:]\s*["']([^"']+)["']""".toRegex()
+            regex.find(content)?.groupValues?.get(1)?.let { return it }
+        }
+        // 2. Intentar leer de AndroidManifest.xml
+        val manifest = File(workspace, "src/main/AndroidManifest.xml")
+        if (manifest.isFile) {
+            val content = manifest.readText()
+            val regex = """package\s*=\s*["']([^"']+)["']""".toRegex()
+            regex.find(content)?.groupValues?.get(1)?.let { return it }
+        }
+        return null
+    }
+
+    private fun detectAppLabel(workspace: File): String? {
+        val manifest = File(workspace, "src/main/AndroidManifest.xml")
+        if (manifest.isFile) {
+            val content = manifest.readText()
+            val regex = """android:label\s*=\s*["']([^"']+)["']""".toRegex()
+            regex.find(content)?.groupValues?.get(1)?.let { return it }
+        }
+        val stringsXml = File(workspace, "src/main/res/values/strings.xml")
+        if (stringsXml.isFile) {
+            val content = stringsXml.readText()
+            val regex = """<string name="app_name">([^<]+)</string>""".toRegex()
+            regex.find(content)?.groupValues?.get(1)?.let { return it }
+        }
+        return null
     }
 
     /** Keystore por app: se genera con keytool (JDK) y la contraseña se cifra. */
