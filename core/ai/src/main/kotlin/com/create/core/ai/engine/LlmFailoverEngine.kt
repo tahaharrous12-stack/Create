@@ -3,6 +3,7 @@ package com.create.core.ai.engine
 import com.create.core.ai.Attempt
 import com.create.core.ai.BudgetDecision
 import com.create.core.ai.BudgetPolicy
+import com.create.core.ai.BudgetState
 import com.create.core.ai.CircuitBreaker
 import com.create.core.ai.FailoverPlanner
 import com.create.core.ai.LlmEvent
