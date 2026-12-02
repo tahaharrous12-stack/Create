@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":core:ai"))
     implementation(project(":core:chat"))
     implementation(project(":core:common"))
+    implementation(project(":core:security"))
     implementation(project(":data:providers"))
     implementation(project(":data:db"))
     implementation(project(":data:files"))

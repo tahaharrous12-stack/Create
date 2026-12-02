@@ -45,6 +45,7 @@ import com.create.core.ai.ProviderHealth
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.ai.HealthRepository
 import com.create.core.common.result.AppResult
+import com.create.core.common.result.map
 import com.create.core.model.Provider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -109,7 +110,7 @@ class ProvidersViewModel @Inject constructor(
         }
     }
 
-    private fun <T> onResult(result: AppResult<T>, successMessage: String) {
+    private fun <T> onResult(result: AppResult<T>, successMessage: String = "") {
         when (result) {
             is AppResult.Success -> _state.update { it.copy(message = successMessage) }
             is AppResult.Failure -> _state.update { it.copy(message = result.error.messageText) }
