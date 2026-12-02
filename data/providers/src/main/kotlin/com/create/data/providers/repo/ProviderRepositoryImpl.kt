@@ -18,6 +18,7 @@ import com.create.data.db.dao.ProviderDao
 import com.create.data.db.entity.ApiKeyEntity
 import com.create.data.db.entity.ModelEntity
 import com.create.data.db.entity.ProviderEntity
+import com.create.data.db.asExternalModel
 import com.create.data.db.asKeyHealth
 import java.util.UUID
 import javax.inject.Inject

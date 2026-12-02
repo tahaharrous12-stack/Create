@@ -5,7 +5,7 @@ import com.create.core.ai.ImageGenerationService
 import com.create.core.ai.ImageGenerationPort
 import com.create.core.ai.ImagePortResolver
 import com.create.core.ai.LlmEvent
-import com.create.core.ai.LlmFailoverEngine
+import com.create.core.ai.engine.LlmFailoverEngine
 import com.create.core.ai.LlmRequest
 import com.create.core.ai.ModelCatalogRepository
 import com.create.core.ai.ProviderKeyRepository

@@ -1,4 +1,4 @@
-package com.create.agent.engine
+package com.create.core.ai.engine
 
 import com.create.core.ai.Attempt
 import com.create.core.ai.BudgetDecision

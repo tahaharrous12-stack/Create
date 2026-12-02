@@ -36,7 +36,7 @@ import androidx.lifecycle.viewModelScope
 import com.create.core.ai.ChatTurn
 import com.create.core.ai.LlmEvent
 import com.create.core.ai.LlmRequest
-import com.create.core.ai.LlmFailoverEngine
+import com.create.core.ai.engine.LlmFailoverEngine
 import com.create.core.ai.ModelCatalogRepository
 import com.create.core.ai.ModelInfo
 import com.create.core.ai.ProviderKeyRepository
