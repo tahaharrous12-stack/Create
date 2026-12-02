@@ -3,8 +3,11 @@ package com.create.data.files.mirror
 import com.create.core.common.io.AtomicFiles
 import com.create.core.common.io.JsonLines
 import com.create.core.common.time.CreateClock
+import dagger.hilt.android.scopes.ActivityRetainedScoped
+import dagger.hilt.android.scopes.Singleton
 import java.io.File
 import java.security.MessageDigest
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -28,7 +31,11 @@ internal data class ConflictRecord(
  * - syncFromSaf sobrescribe el mirror salvo para archivos "sucios" cuyo contenido
  *   local difiera del remoto: en ese caso se guarda conflicto y gana el remoto.
  */
-class ProjectMirror(private val projectsRoot: File, private val clock: CreateClock) {
+@Singleton
+class ProjectMirror @Inject constructor(
+    private val projectsRoot: File,
+    private val clock: CreateClock,
+) {
 
     private val dirty = ConcurrentHashMap.newKeySet<String>()
     private val conflictsFlow = MutableStateFlow<List<ConflictRecord>>(emptyList())

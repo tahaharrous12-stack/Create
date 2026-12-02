@@ -34,8 +34,4 @@ object FilesProvidesModule {
     @Provides
     @Singleton
     fun provideProjectsRoot(@ApplicationContext context: Context): File = File(context.filesDir, "projects")
-
-    @Provides
-    @Singleton
-    fun provideProjectMirror(projectsRoot: File, clock: CreateClock): ProjectMirror = ProjectMirror(projectsRoot, clock)
 }
