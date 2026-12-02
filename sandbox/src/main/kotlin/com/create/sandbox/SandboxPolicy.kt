@@ -36,7 +36,7 @@ data class SandboxPolicy(
             Regex("(^|\\s)(su|sudo|doas)(\\s|$)"),
             Regex("(^|\\s)pm\\s+(install|uninstall|grant|revoke)"),
             Regex("(^|\\s)am\\s+(start|broadcast|force-stop)"),
-            Regex("""rm\s+(-[a-zA-Z]*[rf][a-zA-Z]*\s+)*(/|\$HOME|~)"""),
+            Regex("rm\\s+(-[a-zA-Z]*[rf][a-zA-Z]*\\s+)*(/|\\$HOME|~)"),
             Regex("rm\\s+-[a-zA-Z]*r[a-zA-Z]*f"),
             Regex("(curl|wget)[^|]*\\|\\s*(ba)?sh"),
             Regex("chmod\\s+(-R\\s+)?777\\s+/"),
