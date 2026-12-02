@@ -1,16 +1,15 @@
 package com.create.buildlogic
 
-import com.android.build.api.dsl.ApplicationExtension
-import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.platform
 
 /**
- * Plugin Compose de Create: aplica el compilador de Compose de Kotlin 2.x
- * (org.jetbrains.kotlin.plugin.compose), activa buildFeatures.compose y añade
- * el BOM + librerías base a cualquier módulo application o library.
+ * Plugin Compose de Create: aplica el compilador de Compose de Kotlin 2.x,
+ * activa buildFeatures.compose en application Y library (vía CommonExtension,
+ * válida para ambos) y añade el BOM + librerías base.
  */
 class CreateAndroidComposePlugin : Plugin<Project> {
 
@@ -19,17 +18,13 @@ class CreateAndroidComposePlugin : Plugin<Project> {
             pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
 
             pluginManager.withPlugin("com.android.application") {
-                extensions.configure<ApplicationExtension> {
-                    buildFeatures {
-                        compose = true
-                    }
+                extensions.configure<CommonExtension<*, *, *, *, *, *>> {
+                    buildFeatures { compose = true }
                 }
             }
             pluginManager.withPlugin("com.android.library") {
-                extensions.configure<LibraryExtension> {
-                    buildFeatures {
-                        compose = true
-                    }
+                extensions.configure<CommonExtension<*, *, *, *, *, *>> {
+                    buildFeatures { compose = true }
                 }
             }
 

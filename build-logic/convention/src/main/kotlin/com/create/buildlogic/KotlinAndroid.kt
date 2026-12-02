@@ -47,7 +47,7 @@ internal fun ApplicationExtension.applyCommonApplicationOptions() {
     }
     packaging {
         resources.excludes.add("/META-INF/{AL2.0,LGPL2.1}")
-        jniLibs.useLegacyPackaging.set(false)
+        jniLibs.useLegacyPackaging = false
     }
 }
 
