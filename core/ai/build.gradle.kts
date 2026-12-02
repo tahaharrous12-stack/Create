@@ -1,5 +1,6 @@
 plugins {
     id("create.android.library")
+    id("create.hilt")
 }
 
 android {
