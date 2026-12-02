@@ -7,8 +7,8 @@ import com.create.core.common.time.CreateClock
 import com.create.core.model.Chat
 import com.create.core.model.ChatMode
 import com.create.data.db.dao.ChatDao
-import com.create.data.db.entity.asEntity
-import com.create.data.db.entity.asExternalModel
+import com.create.data.db.asEntity
+import com.create.data.db.asExternalModel
 import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
