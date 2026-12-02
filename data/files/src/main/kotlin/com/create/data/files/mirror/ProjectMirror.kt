@@ -3,11 +3,10 @@ package com.create.data.files.mirror
 import com.create.core.common.io.AtomicFiles
 import com.create.core.common.io.JsonLines
 import com.create.core.common.time.CreateClock
-import dagger.hilt.android.scopes.ActivityRetainedScoped
-import dagger.hilt.android.scopes.Singleton
 import java.io.File
 import java.security.MessageDigest
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
