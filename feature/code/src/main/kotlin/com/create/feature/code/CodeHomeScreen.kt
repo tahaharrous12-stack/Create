@@ -28,6 +28,7 @@ import androidx.lifecycle.viewModelScope
 import com.create.core.chat.ChatRepository
 import com.create.core.chat.ProjectRepository
 import com.create.core.model.ChatMode
+import com.create.core.common.result.getOrNull
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,7 +40,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class CodeHomeViewModel @Inject constructor(
-    private val projects: ProjectRepository,
+    private val projectsRepository: ProjectRepository,
     private val chats: ChatRepository,
 ) : ViewModel() {
 
@@ -48,7 +49,7 @@ class CodeHomeViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            projects.observeAll().firstOrNull()?.let { found ->
+            projectsRepository.observeAll().firstOrNull()?.let { found ->
                 _projects.update { found }
             }
         }

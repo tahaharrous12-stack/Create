@@ -4,13 +4,14 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import androidx.core.app.NotificationCompat
-import androidx.hilt.workers.HiltWorker
+import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.create.core.ai.VideoJobService
+import com.create.core.common.result.getOrNull
 import com.create.core.ai.VideoJobState
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -22,8 +23,8 @@ import kotlinx.coroutines.delay
  */
 @HiltWorker
 class VideoJobWorker @AssistedInject constructor(
-    @dagger.hilt.android.qualifiers.ApplicationContext appContext: Context,
-    params: WorkerParameters,
+    @Assisted @dagger.hilt.android.qualifiers.ApplicationContext appContext: Context,
+    @Assisted params: WorkerParameters,
     private val videoJobService: VideoJobService,
 ) : CoroutineWorker(appContext, params) {
 
