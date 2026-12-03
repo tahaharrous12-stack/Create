@@ -11,8 +11,8 @@ object LineDiff {
     data class DiffLine(val type: Type, val text: String, val oldLine: Int?, val newLine: Int?)
 
     fun diff(oldText: String, newText: String): List<DiffLine> {
-        val oldLines = if (oldText.isEmpty()) emptyList() else oldText.split('\n')
-        val newLines = if (newText.isEmpty()) emptyList() else newText.split('\n')
+        val oldLines = toLines(oldText)
+        val newLines = toLines(newText)
         val lcs = lcsTable(oldLines, newLines)
 
         val result = mutableListOf<DiffLine>()
@@ -44,6 +44,17 @@ object LineDiff {
             j++
         }
         return result
+    }
+
+    /**
+     * El '\n' final es terminador de línea, no una línea vacía nueva
+     * ("fun a() {}\n" = 1 línea; "" = 0 líneas; los vacíos interiores se
+     * conservan).
+     */
+    private fun toLines(text: String): List<String> {
+        if (text.isEmpty()) return emptyList()
+        val lines = text.split('\n')
+        return if (lines.last().isEmpty()) lines.dropLast(1) else lines
     }
 
     private fun lcsTable(oldLines: List<String>, newLines: List<String>): Array<IntArray> {
