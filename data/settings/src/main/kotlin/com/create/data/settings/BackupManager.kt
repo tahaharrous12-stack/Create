@@ -141,6 +141,4 @@ class BackupManager @Inject constructor(
         val factory = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
         return SecretKeySpec(factory.generateSecret(spec).encoded, "AES")
     }
-
-    private val Base64 = java.util.Base64
 }
