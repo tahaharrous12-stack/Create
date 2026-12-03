@@ -111,12 +111,13 @@ class ProjectMirror @Inject constructor(
         }
     }
 
-    fun conflicts(projectId: String): Flow<List<ConflictRecord>> {
+    /** Internal: ConflictRecord es internal y no puede exponerse desde API pública. */
+    internal fun conflicts(projectId: String): Flow<List<ConflictRecord>> {
         ensureConflictsLoaded(projectId)
         return conflictsFlow.map { list -> list.filter { it.projectId == projectId } }
     }
 
-    fun deleteConflict(projectId: String, record: ConflictRecord) {
+    internal fun deleteConflict(projectId: String, record: ConflictRecord) {
         File(record.stashedFile).delete()
         conflictsFlow.value = conflictsFlow.value - record
     }
