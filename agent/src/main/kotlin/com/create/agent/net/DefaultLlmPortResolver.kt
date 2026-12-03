@@ -7,6 +7,7 @@ import com.create.core.ai.ModelListResolver
 import com.create.core.common.result.CreateError
 import com.create.core.model.Provider
 import com.create.core.model.ProviderType
+import okhttp3.OkHttpClient
 import javax.inject.Inject
 import javax.inject.Singleton
 
