@@ -81,9 +81,13 @@ class CircuitBreaker(
         }
     }
 
-    /** Backoff exponencial (base * 2^(n-1)) con jitter aleatorio, con techo. */
+    /**
+     * Backoff exponencial desde el umbral (base * 2^(n - failureThreshold))
+     * con jitter aleatorio en [0, base/2), con techo. El primer cierre usa el
+     * cooldown base: con 3 fallos y base 2 s ⇒ rango [2_000, 3_000).
+     */
     private fun backoffMillis(failures: Int): Long {
-        val shift = (failures - 1).coerceIn(0, 10)
+        val shift = (failures - failureThreshold).coerceIn(0, 10)
         val exponential = (baseCooldownMillis shl shift).coerceAtMost(maxCooldownMillis)
         val jitter = if (baseCooldownMillis > 1) random.nextLong(0, baseCooldownMillis / 2) else 0L
         return (exponential + jitter).coerceAtMost(maxCooldownMillis)
