@@ -2,6 +2,7 @@ package com.create.core.ai
 
 import com.create.core.common.result.CreateError
 import com.create.core.common.time.CreateClock
+import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
