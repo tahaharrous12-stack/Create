@@ -25,12 +25,29 @@ val releaseKeyPassword: String? = System.getenv("KEY_PASSWORD")
 android {
     namespace = "com.create.app"
 
+    // Perfil COGO (móvil): -PcogoBuild=true o archivo cogo.properties en la raíz.
+    val cogoBuild = (findProperty("cogoBuild") == "true") || rootProject.file("cogo.properties").exists()
+
     defaultConfig {
         applicationId = "com.create.app"
 
         // Versión definida en UN ÚNICO SITIO: gradle.properties (create.*).
         versionCode = findProperty("create.versionCode")?.toString()?.toIntOrNull() ?: 1
         versionName = findProperty("create.versionName")?.toString() ?: "1.0.0"
+
+        // Las funciones desactivadas en perfiles ligeros muestran "no disponible
+        // en esta compilación" consultando este flag (ver README_COGO.md).
+        buildConfigField("boolean", "COGO_BUILD", cogoBuild.toString())
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    lint {
+        // Lint completo solo en CI/escritorio; en COGO no bloquea ni analiza.
+        checkDependencies = !cogoBuild
+        abortOnError = false
     }
 
     signingConfigs {

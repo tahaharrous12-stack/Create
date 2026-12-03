@@ -23,6 +23,16 @@ dependencyResolutionManagement {
 
 rootProject.name = "Create"
 
+// ── Perfiles de compilación ───────────────────────────────────────────────────
+// - Perfil completo (por defecto): todos los módulos salvo los experimentales.
+// - Perfil COGO (móvil): -PcogoBuild=true → ajustes ligeros (ver gradle.properties
+//   y README_COGO.md); hoy coincide con el completo porque el proyecto no tiene
+//   motores nativos (Chaquopy/Godot/NDK).
+// - VÍA B experimental (plantillas APK): -PviaB=true incluye :core:apkbuild y
+//   :shells:webview. Fuera del build por defecto porque su implementación está
+//   pendiente (ver docs/BUILD_SYSTEM.md); build_app informa "no disponible".
+val viaB = gradle.startParameter.projectProperties.containsKey("viaB")
+
 // Bloque A (fundaciones)
 include(":app")
 include(":core:common")
@@ -60,9 +70,12 @@ include(":feature:autovideo")
 include(":game")
 include(":feature:apps")
 
-// Bloque H (sistema de compilación de APKs): pipeline JVM + plantillas
-include(":core:apkbuild")
-include(":shells:webview")
+// Bloque H (sistema de compilación de APKs): pipeline JVM + plantillas.
+// Solo con -PviaB=true: implementación Vía B pendiente; build_app lo informa.
+if (viaB) {
+    include(":core:apkbuild")
+    include(":shells:webview")
+}
 
 // Bloques siguientes añadirán:
 //  B: :data:providers, :data:settings (cifrado, catálogo, router)

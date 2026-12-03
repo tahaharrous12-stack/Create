@@ -50,3 +50,36 @@ jobs:
           path: |
             app/build/outputs/apk/**/*.apk
           if-no-files-found: ignore
+
+  cogo:
+    name: Perfil COGO (móvil, -PcogoBuild=true)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar Gradle 8.10.2 (con caché)
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Compilar perfil ligero COGO
+        run: gradle :app:assembleFullDebug -PcogoBuild=true --console=plain
+
+      - name: Informe de tamaño
+        run: |
+          echo "### APKs perfil COGO" >> $GITHUB_STEP_SUMMARY
+          find app/build/outputs/apk -name "*.apk" -exec ls -la {} \; | awk '{print $9, "→", $5/1024 " KB"}' | tee -a $GITHUB_STEP_SUMMARY
+
+      - name: Subir APK COGO
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-cogo
+          path: |
+            app/build/outputs/apk/**/*.apk
+          if-no-files-found: ignore
