@@ -11,9 +11,9 @@ import com.create.core.chat.AutoCodeEvent
 import com.create.core.chat.AutoCodeLimits
 import com.create.core.chat.AutoCodeRunner
 import com.create.core.chat.AutoFinishReason
-import com.create.core.chat.ChatTurn
+import com.create.core.ai.ChatTurn
 import com.create.core.chat.ProjectFileRepository
-import com.create.core.chat.Role
+import com.create.core.ai.Role
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import com.create.core.common.time.CreateClock

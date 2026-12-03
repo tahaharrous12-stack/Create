@@ -5,7 +5,7 @@ import com.create.agent.FakeProviderRepository
 import com.create.agent.FakeResolver
 import com.create.agent.key
 import com.create.agent.provider
-import com.create.core.ai.KeyStatus
+import com.create.core.model.KeyStatus
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import kotlinx.coroutines.test.runTest

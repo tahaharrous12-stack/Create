@@ -1,7 +1,7 @@
 package com.create.agent.sync
 
 import com.create.core.ai.CatalogSynchronizer
-import com.create.core.ai.KeyStatus
+import com.create.core.model.KeyStatus
 import com.create.core.ai.ModelCatalogRepository
 import com.create.core.ai.ModelListResolver
 import com.create.core.ai.ProviderKeyRepository

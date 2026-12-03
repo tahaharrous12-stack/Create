@@ -9,9 +9,9 @@ import com.create.agent.ScriptedPort
 import com.create.agent.key
 import com.create.agent.model
 import com.create.agent.provider
-import com.create.core.ai.AutoCodeLimits
-import com.create.core.ai.AutoCodeRunner
-import com.create.core.ai.AutoFinishReason
+import com.create.core.chat.AutoCodeLimits
+import com.create.core.chat.AutoCodeRunner
+import com.create.core.chat.AutoFinishReason
 import com.create.core.ai.CircuitBreaker
 import com.create.core.chat.AutoCodeEvent
 import com.create.core.chat.ProjectFileRepository

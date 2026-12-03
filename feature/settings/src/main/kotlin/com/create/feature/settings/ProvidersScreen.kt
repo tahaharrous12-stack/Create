@@ -40,7 +40,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.create.core.ai.CatalogSynchronizer
-import com.create.core.ai.KeyHealth
+import com.create.core.model.KeyHealth
 import com.create.core.ai.ProviderHealth
 import com.create.core.ai.ProviderKeyRepository
 import com.create.core.ai.HealthRepository

@@ -6,7 +6,7 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.create.core.ai.ModelCatalogRepository
-import com.create.core.ai.ModelInfo
+import com.create.core.model.ModelInfo
 import com.create.core.chat.AppsRepository
 import com.create.core.common.result.AppResult
 import com.create.core.model.AppEntry
