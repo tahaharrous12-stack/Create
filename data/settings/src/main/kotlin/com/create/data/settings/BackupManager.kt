@@ -7,6 +7,7 @@ import com.create.core.common.result.runAppResult
 import com.create.core.common.settings.SettingsBackup
 import com.create.core.common.settings.SettingsRepository
 import java.security.SecureRandom
+import java.util.Base64
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.SecretKeySpec
 import javax.inject.Inject
