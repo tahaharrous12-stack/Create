@@ -87,9 +87,10 @@ object SafTree {
     }
 
     fun writeText(context: Context, documentUri: Uri, content: String): AppResult<Unit> = runAppResult {
+        // Nota: los streams de SAF no exponen fd (no hay fsync directo);
+        // el cierre con use{} hace flush del buffer.
         context.contentResolver.openOutputStream(documentUri, "wt")?.use { output ->
             output.write(content.toByteArray(Charsets.UTF_8))
-            output.fd.sync()
         } ?: error("No se pudo abrir para escritura: $documentUri")
     }
 
