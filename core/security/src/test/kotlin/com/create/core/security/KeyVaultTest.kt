@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.core.security
 
 import java.nio.file.Files
@@ -9,6 +8,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.create.core.common.result.getOrNull
 
 class KeyVaultTest {
 

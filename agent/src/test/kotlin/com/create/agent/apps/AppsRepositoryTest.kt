@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.agent.apps
 
 import com.create.agent.toolchains.BuildManager
@@ -21,6 +20,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.create.core.common.result.getOrNull
 
 private class AppsClock : CreateClock {
     private var n = 1L

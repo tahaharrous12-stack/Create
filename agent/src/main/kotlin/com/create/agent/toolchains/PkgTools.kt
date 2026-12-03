@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.agent.toolchains
 
 import com.create.agent.tools.Tool
@@ -6,6 +5,7 @@ import com.create.agent.tools.ToolResult
 import com.create.agent.tools.ToolRisk
 import java.io.File
 import kotlinx.serialization.json.JsonObject
+import com.create.core.common.result.getOrNull
 
 class PkgListTool(
     private val packageManager: PackageManager,

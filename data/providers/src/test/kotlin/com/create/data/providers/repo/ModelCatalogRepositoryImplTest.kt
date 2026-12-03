@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.data.providers.repo
 
 import com.create.core.ai.RemoteModel
@@ -10,6 +9,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.create.core.common.result.getOrNull
 
 class ModelCatalogRepositoryImplTest {
 

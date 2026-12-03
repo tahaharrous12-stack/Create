@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.agent.auto
 
 import com.create.core.ai.LlmEvent
@@ -35,6 +34,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
+import com.create.core.common.result.getOrNull
 
 /**
  * Motor Auto Code: bucle autónomo "mejor modelo + salto automático".

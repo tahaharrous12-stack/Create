@@ -1,5 +1,3 @@
-import com.create.core.common.result.getOrNull
-import com.create.core.ai.BudgetState
 package com.create.agent.media
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -27,6 +25,8 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import com.create.core.common.result.getOrNull
+import com.create.core.ai.BudgetState
 
 private class SeqClock : CreateClock {
     private var n = 1L

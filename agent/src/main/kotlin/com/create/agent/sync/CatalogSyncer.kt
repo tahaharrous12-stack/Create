@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.agent.sync
 
 import com.create.core.ai.CatalogSynchronizer
@@ -9,6 +8,7 @@ import com.create.core.ai.ProviderKeyRepository
 import com.create.core.common.result.AppResult
 import com.create.core.common.result.CreateError
 import javax.inject.Inject
+import com.create.core.common.result.getOrNull
 
 /**
  * Sincroniza el catálogo de modelos desde el proveedor (GET /v1/models y

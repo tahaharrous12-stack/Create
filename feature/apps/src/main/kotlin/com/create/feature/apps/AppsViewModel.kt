@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.feature.apps
 
 import android.content.Context
@@ -22,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.create.core.common.result.getOrNull
 
 @HiltViewModel
 class AppsViewModel @Inject constructor(

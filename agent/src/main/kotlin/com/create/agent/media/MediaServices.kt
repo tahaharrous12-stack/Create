@@ -1,5 +1,3 @@
-import com.create.core.common.result.getOrNull
-import com.create.core.common.result.getOrThrow
 package com.create.agent.media
 
 import com.create.core.ai.GeneratedImage
@@ -30,6 +28,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
+import com.create.core.common.result.getOrNull
+import com.create.core.common.result.getOrThrow
 
 /** Resuelve puertos de media: solo OpenAI-compatible/custom; otros → null. */
 @Singleton

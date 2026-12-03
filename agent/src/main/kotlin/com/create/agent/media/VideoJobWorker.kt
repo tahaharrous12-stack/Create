@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.agent.media
 
 import android.app.NotificationChannel
@@ -16,6 +15,7 @@ import com.create.core.ai.VideoJobState
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlinx.coroutines.delay
+import com.create.core.common.result.getOrNull
 
 /**
  * Worker Auto Video: consulta el job con reintentos y, al terminar, descarga

@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.feature.chat.components
 
 import androidx.compose.foundation.clickable
@@ -49,6 +48,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import com.create.core.common.result.getOrNull
 
 @HiltViewModel
 class DrawerViewModel @Inject constructor(

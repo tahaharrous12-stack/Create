@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.app.navigation
 
 import androidx.compose.foundation.layout.Box
@@ -32,6 +31,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import com.create.core.common.result.getOrNull
 
 @HiltViewModel
 class CreateChatViewModel @Inject constructor(

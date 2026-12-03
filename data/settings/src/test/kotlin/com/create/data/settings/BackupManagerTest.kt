@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.data.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
@@ -25,6 +24,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.create.core.common.result.getOrNull
 
 private class BackupClock : com.create.core.common.time.CreateClock {
     private var n = 1L

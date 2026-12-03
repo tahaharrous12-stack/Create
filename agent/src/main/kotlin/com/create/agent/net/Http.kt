@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.agent.net
 
 import java.io.BufferedReader
@@ -7,6 +6,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import com.create.core.common.result.getOrNull
 
 /** Configuración JSON compartida de los adaptadores. */
 object AgentJson {

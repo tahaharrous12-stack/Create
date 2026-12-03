@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.data.files.mirror
 
 import com.create.core.common.io.AtomicFiles
@@ -13,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
+import com.create.core.common.result.getOrNull
 
 @Serializable
 internal data class ConflictRecord(

@@ -1,4 +1,3 @@
-import com.create.core.common.result.getOrNull
 package com.create.data.chats
 
 import com.create.core.common.time.CreateClock
@@ -14,6 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import com.create.core.common.result.getOrNull
 
 private class FixedClock : CreateClock {
     private var n = 1L

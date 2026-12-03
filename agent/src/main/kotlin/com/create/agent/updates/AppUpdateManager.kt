@@ -1,5 +1,3 @@
-import com.create.core.common.result.getOrNull
-import com.create.core.common.result.getOrThrow
 package com.create.agent.updates
 
 import com.create.agent.toolchains.PackageManager
@@ -12,6 +10,8 @@ import com.create.core.common.result.runAppResult
 import java.io.File
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
+import com.create.core.common.result.getOrNull
+import com.create.core.common.result.getOrThrow
 
 @Serializable
 internal data class AppUpdateIndex(
