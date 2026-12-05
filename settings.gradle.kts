@@ -31,6 +31,37 @@ dependencyResolutionManagement {
     }
 }
 
+// ── Repo local de Code on the Go ──────────────────────────────────────────────
+// CoGo añade su repo local (localMvnRepository) con muchos .pom pero SIN los .jar/.aar
+// (p. ej. core-ktx 1.2.0, customview 1.0.0). Gradle no busca el archivo en otro repo
+// si encontró el .pom en este, y falla. Se le prohíbe servir librerías comunes para que
+// se descarguen de Google Maven / Maven Central. Las propias de CoGo (LogSender) siguen
+// viniendo de ahí. Se aplica ahora y otra vez tras la inicialización de CoGo.
+fun filtrarRepoLocalCogo(repos: RepositoryHandler) {
+    repos.forEach { repo ->
+        if (repo is MavenArtifactRepository && repo.url.toString().contains("localMvnRepository")) {
+            runCatching {
+                repo.content {
+                    excludeGroupByRegex("androidx(\\..*)?")
+                    excludeGroupByRegex("com\\.google(\\..*)?")
+                    excludeGroupByRegex("com\\.android(\\..*)?")
+                    excludeGroupByRegex("org\\.jetbrains(\\..*)?")
+                    excludeGroupByRegex("com\\.squareup(\\..*)?")
+                    excludeGroupByRegex("io\\.coil-kt(\\..*)?")
+                    excludeGroupByRegex("org\\.jspecify(\\..*)?")
+                    excludeGroupByRegex("org\\.eclipse(\\..*)?")
+                }
+            }
+        }
+    }
+}
+filtrarRepoLocalCogo(pluginManagement.repositories)
+filtrarRepoLocalCogo(dependencyResolutionManagement.repositories)
+gradle.settingsEvaluated {
+    filtrarRepoLocalCogo(pluginManagement.repositories)
+    filtrarRepoLocalCogo(dependencyResolutionManagement.repositories)
+}
+
 rootProject.name = "Create"
 
 // ── Perfiles de compilación ───────────────────────────────────────────────────

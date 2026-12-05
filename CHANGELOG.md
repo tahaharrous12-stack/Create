@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.0.0 — Fase 0: compila de verdad (en curso)
+
+- **Toolchain migrada y verificada en CI**: AGP 9.3.1, Gradle 9.6.1, Kotlin 2.3.21, KSP 2.3.7 (KSP2), Hilt 2.59.2, Room 2.8.4. Primer run real en GitHub Actions (antes nunca se había compilado el proyecto entero).
+- **Decisión**: `androidx.hilt` 1.2.0 → **1.3.0** (soporte KSP2; con 1.2.0 KSP2 no resolvía `@HiltWorker` en `:agent` — error "HiltWorker could not be resolved" en `VideoJobWorker`).
+- **Decisión**: anotaciones de Hilt también en el classpath del procesador (`ksp(libs.hilt.android)`, `ksp(libs.androidx.hilt.work)`) — con KSP2 las anotaciones de AAR no siempre llegan vía `implementation`.
+- `build-app` (Vía B) pendiente: fuera del build por defecto tras `-PviaB=true`; mensaje accionable "no disponible en esta compilación" (Fase 1 lo implementa con build remoto).
+- Versión: `create.versionName=2.0.0`, `create.versionCode=2`.
+- Nuevo workflow `.github/workflows/build-apk.yml`: compila `:app:assembleFullDebug` en cada push y publica el artefacto `Create-debug-apk`.
+- Verificación completa y pendientes: ver `docs/V2_STATUS.md`.
+
 ## Sin publicar — toolchain para Code on the Go
 
 - Migración a AGP 9.3.1 / Kotlin 2.3.21 / Gradle 9.6.1 (la toolchain de CoGo 26.49): KSP 2.3.7, Hilt 2.59.2, Room 2.8.4.
