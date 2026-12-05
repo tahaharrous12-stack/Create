@@ -19,10 +19,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Preparar Gradle 8.10.2 (con caché)
+      - name: Preparar Gradle 9.6.1 (con caché)
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.10.2"
+          gradle-version: "9.6.1"
 
       # ubuntu-latest trae el Android SDK preinstalado (ANDROID_HOME).
       - name: Comprobar SDK

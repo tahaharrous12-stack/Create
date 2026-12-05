@@ -1,6 +1,17 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.eachDependency {
+            // Defensa Code on the Go: 2.27.0 figura en su repo local sin el .jar.
+            if (requested.group == "com.google.errorprone" && requested.name == "error_prone_annotations") {
+                useVersion("2.36.0")
+            }
+        }
+    }
+}
+
 plugins {
     `kotlin-dsl`
 }

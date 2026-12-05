@@ -55,7 +55,7 @@ El APK queda en `app/build/outputs/apk/full/debug/` (con splits: `universal`, `a
 1. **Vía B (APK por plantillas, estilo Godot) no está compilada**: `:core:apkbuild` y `:shells:webview` se excluyen del build (activables con `-PviaB=true` cuando su implementación esté completa).
 2. **KSP (Hilt/Room) en CoGo: sin verificar** — ninguna página oficial de la KB lo confirma. Si la sincronización falla en los procesadores de anotaciones, ese punto es el sospechoso número uno (ver checklist).
 3. **`includeBuild("build-logic")`** (plugins de convención): AndroidIDE —predecesor de CoGo— lo soportaba, pero CoGo no lo documenta. Si falla la configuración, el fallback es convertir `build-logic` en un módulo normal.
-4. **Toolchain distinta a la de fábrica**: el proyecto fija AGP 8.7.3 / Kotlin 2.0.21 / Gradle 8.10.2 (wrapper). Está dentro del rango AGP soportado, pero CoGo solo garantiza su toolchain 9.3.1/2.3.21. Migrar a ella exige quitar `org.jetbrains.kotlin.android` de los plugins de convención (requisito de AGP 9.3.1).
+4. **Toolchain alineada con CoGo**: el proyecto fija AGP 9.3.1 / Kotlin 2.3.21 / Gradle 9.6.1 (igual que CoGo 26.49), KSP 2.3.7, Hilt 2.59.2 y Room 2.8.4. AGP 9 trae Kotlin integrado, así que los plugins de convención ya no aplican `org.jetbrains.kotlin.android`. **Migración hecha sin poder compilarla** (sin acceso a Maven en el entorno donde se hizo): si algo falla, el primer sospechoso es la combinación Hilt/KSP/Room.
 
 ## Checklist de pruebas en el móvil
 
@@ -63,8 +63,9 @@ El APK queda en `app/build/outputs/apk/full/debug/` (con splits: `universal`, `a
 2. **Importar** la carpeta raíz del proyecto (la que tiene `settings.gradle.kts`).
 3. **Sincronizar online**: si falla con "Could not resolve", comprobar que Preferences → Build & Run → Additional Gradle flags **NO** tiene `--offline` marcado.
 4. **Compilar** `:app:assembleFullDebug`. Fallos típicos y solución:
-   - `InternalProblems` largo / menciona AGP → versión de AGP fuera del rango 7.3.0–9.3.1 (nuestro 8.7.3 es válido).
-   - `The org.jetbrains.kotlin.android plugin is no longer required` → solo aplica con AGP 9.3.1; nuestro proyecto fija 8.7.3, así que no debería aparecer.
+   - `InternalProblems` largo / menciona AGP → versión de AGP fuera del rango 7.3.0–9.3.1 (nuestro 9.3.1 es el máximo válido).
+   - `The org.jetbrains.kotlin.android plugin is no longer required` → algún módulo aún aplica `org.jetbrains.kotlin.android`; quítalo (AGP 9 compila Kotlin sin él).
+   - `Dependency ... requires libraries and applications that depend on it to compile against version 36` → sube `COMPILE_SDK` a 36 en `build-logic/.../KotlinAndroid.kt` e instala `platforms;android-36`.
    - `NoClassDefFoundError: ...SpillingKt` → hay `force()` de kotlin-stdlib antiguo (no es nuestro caso; no hay force()).
    - Fallo en `kspDebugKotlin` (Hilt/Room) → KSP sin verificar en CoGo; reportarlo en [discussions](https://github.com/appdevforall/CodeOnTheGo/discussions) y usar el build de GitHub Actions como respaldo.
    - `OutOfMemoryError` → cerrar apps en segundo plano; comprobar 1,5 GB RAM libre.

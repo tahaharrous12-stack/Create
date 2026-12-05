@@ -4,6 +4,11 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+    // Code on the Go inyecta su repo local (incompleto: hay pom sin .jar) delante
+    // de los repos online. Se descarta para que Gradle resuelva desde Maven online.
+    runCatching {
+        repositories.removeIf { it is MavenArtifactRepository && it.url.toString().contains("localMvnRepository") }
+    }
 }
 
 dependencyResolutionManagement {
@@ -11,6 +16,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+    }
+    // Code on the Go inyecta su repo local (incompleto: hay pom sin .jar) delante
+    // de los repos online. Se descarta para que Gradle resuelva desde Maven online.
+    runCatching {
+        repositories.removeIf { it is MavenArtifactRepository && it.url.toString().contains("localMvnRepository") }
     }
     versionCatalogs {
         create("libs") {

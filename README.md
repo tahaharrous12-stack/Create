@@ -39,11 +39,11 @@ Estudio de IA para Android, open source (MIT), para crear **código, juegos, app
 
 ## Compilar
 
-Requisitos: **JDK 17**, **Android SDK 35**, Gradle 8.10.2.
+Requisitos: **JDK 17**, **Android SDK 35**, Gradle 9.6.1.
 
 ```bash
 # 1. Generar el wrapper (una sola vez; el jar binario no viaja en el repo)
-gradle wrapper --gradle-version 8.10.2
+gradle wrapper --gradle-version 9.6.1
 
 # 2. Validar arquitectura y compilar
 ./gradlew checkModuleGraph

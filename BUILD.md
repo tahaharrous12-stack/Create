@@ -1,11 +1,11 @@
 # BUILD.md — Compilar, firmar y publicar Create
 
 ## Requisitos
-- JDK 17 (Temurin), Android SDK 35 (`platforms;android-35`, `build-tools;35.0.0`), Gradle 8.10.2.
+- JDK 17 (Temurin), Android SDK 35 (`platforms;android-35`, `build-tools;35.0.0`), Gradle 9.6.1.
 - `local.properties` con `sdk.dir=/ruta/al/sdk` (o `ANDROID_HOME`).
 
 ```bash
-gradle wrapper --gradle-version 8.10.2   # una sola vez
+gradle wrapper --gradle-version 9.6.1   # una sola vez
 ./gradlew clean assembleFullDebug        # debug rápido
 ./gradlew lintFullDebug testFullDebugUnitTest
 ./gradlew :app:assembleFullRelease       # release firmado

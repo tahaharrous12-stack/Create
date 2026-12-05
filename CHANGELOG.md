@@ -1,5 +1,12 @@
 # Changelog
 
+## Sin publicar — toolchain para Code on the Go
+
+- Migración a AGP 9.3.1 / Kotlin 2.3.21 / Gradle 9.6.1 (la toolchain de CoGo 26.49): KSP 2.3.7, Hilt 2.59.2, Room 2.8.4.
+- Plugins de convención sin `org.jetbrains.kotlin.android` (AGP 9 trae Kotlin integrado); `jvmTarget` fijado en las tareas `KotlinCompile`.
+- KSP2 por defecto (se elimina `ksp.useKSP2=false`).
+- CI actualizado a Gradle 9.6.1. No verificado con una compilación real todavía.
+
 ## v1.0.0 — 2026-12-01
 
 Primera versión completa de Create, estudio de IA para Android (MIT).
