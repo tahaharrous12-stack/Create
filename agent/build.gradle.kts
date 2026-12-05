@@ -24,6 +24,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
+    // KSP2 necesita las anotaciones (HiltWorker, Assisted) también en el
+    // classpath del procesador, como hilt-android para @Singleton.
+    ksp(libs.androidx.hilt.work)
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
